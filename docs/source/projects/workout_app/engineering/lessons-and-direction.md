@@ -87,9 +87,3 @@ for supported native platforms. That includes:
 Future connected functionality remains outside the current offline milestone. Synchronization,
 identity, conflict resolution and remote authority introduce separate responsibilities that
 should be evaluated against established local behavior.
-
-## Project conclusion
-
-Workout App combines a practical local-first training experience with an architecture-driven
-engineering process. Its success should be measured by correctness, reliability, usability,
-recoverability and maintainability rather than documentation volume or generated code.
