@@ -136,3 +136,52 @@ but not identical:
 Restore should validate the input before activation and preserve usable state if restore fails.
 Portable export is intended to be readable and not application-encrypted; users must control
 where such a file is stored.
+
+## Workflow alternatives
+
+The product can support a plan without requiring a rigid scheduling system:
+
+| Approach | Strength | Tradeoff |
+|---|---|---|
+| Calendar-centred plan | Clear recommended sessions | A missed day can look like a failure unless it is modelled as deviation |
+| Flexible programme | Preserves user control | Progression needs explicit policy and context |
+| Single reusable workout | Simple and predictable | Cannot represent phases or rotating sessions |
+| Structured programme | Supports phases and progression | Requires clear state and edit semantics |
+| Free-form history only | Lowest authoring burden | Limited planning and comparison |
+
+The public design combines reusable content with flexible execution, so a workout can be
+planned, started, deviated from and completed without rewriting the original definition.
+
+## Failure behavior
+
+For ordinary journeys, the app should behave safely when:
+
+* the current plan is missing or has been retired;
+* the selected exercise catalogue is incomplete;
+* a device loses power or returns to the app after suspension;
+* local storage is unavailable;
+* a save response is uncertain;
+* a restore or import fails;
+* a user corrects a completed session;
+* an old export uses an unsupported or ambiguous version.
+
+The UI should distinguish unavailable data, invalid input and an interrupted operation.
+A generic "something went wrong" message is sufficient only as an outer boundary if it also
+allows the user to protect or retry the data.
+
+## Verification by user journey
+
+Each core journey needs a domain, integration and presentation check:
+
+* begin a workout independently and complete it once;
+* repeat a reusable workout without duplicating history;
+* complete a planned session and then change the plan;
+* substitute an exercise and verify historical identity;
+* correct a completed result and verify derived values;
+* interrupt finalization and re-enter the app;
+* export and restore data on a clean environment;
+* reject malformed or incompatible restore data;
+* record running and cycling data without implying live GPS.
+
+Native qualification should confirm behavior on the supported devices rather than relying only
+on mounted UI tests or a simulator.

@@ -110,6 +110,21 @@ operation. Contracts should specify:
 New functionality should reuse an existing authoritative responsibility before creating a
 second implementation.
 
+### Contract testing
+
+Contract tests should verify observable behavior at an ownership boundary, not merely object
+construction. A provider can be valid when called in isolation but unsafe in composition if:
+
+* retry semantics are not idempotent;
+* partial writes are visible;
+* stale objects survive replacement;
+* a consumer assumes that a nullable field is always present;
+* timestamps are interpreted in the wrong local timezone;
+* units are converted inconsistently.
+
+The most valuable contract examples are adversarial: invalid input, empty history, interrupted
+save, duplicate retry, unavailable platform storage and a correction of older data.
+
 ## State machines and temporal modelling
 
 Training state is temporal. A workout definition may exist before execution, a plan may be
@@ -121,6 +136,20 @@ A state machine framework is not mandatory. The required outcome is explicit sta
 operations and conditions for state changes. Saving a reusable definition is not starting a
 session; recording a set is not finalizing a session; finishing a session is not modifying the
 original definition.
+
+A state machine is not mandatory, but implicit booleans are often less safe than explicit states.
+Flags such as `started`, `complete`, `saved` and `synced` can permit combinations that the
+domain never intended. The implementation should define whether a state is local, persisted,
+derived or provider-owned before adding transitions.
+
+### Pros and pitfalls
+
+* explicit states make valid operations easier to review;
+* a transition table or guarded state function can centralize invariants;
+* event identifiers can make retry behavior explicit;
+* derived state must be recalculated or invalidated predictably;
+* an overgeneral state framework can obscure domain meaning;
+* persisting every intermediate UI state can increase migration burden.
 
 ## Units and domain language
 

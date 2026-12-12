@@ -143,3 +143,34 @@ at the appropriate owner and covered by regression evidence.
 
 Efficiency is judged by useful outcomes: fewer avoidable changes, less duplicate logic, fewer
 repeated investigations and clearer integration. It must not remove a necessary test or review.
+
+## Change classification
+
+Before implementation, classify each change because it determines review depth:
+
+| Change | Required review |
+|---|---|
+| Presentation only | Interaction and accessibility, with stable contract assumptions |
+| Domain rule | Independent examples and downstream consumer analysis |
+| Persistence shape | Migration, recovery, retry and compatibility evidence |
+| Native integration | Platform behavior on the stated target |
+| Security or privacy | Trust boundary, secret, data and authorization review |
+| Shared reference content | Identity, compatibility and old-record interpretation |
+| Release or delivery | Exact artifact, environment and acceptance scope |
+
+The class can change during implementation. A simple UI edit can reveal a persistence or
+domain defect that requires a larger rollback or review.
+
+## Stop conditions
+
+Implementation should stop for human decision or escalation when:
+
+* accepted behavior conflicts with an existing domain invariant;
+* a change would discard or reinterpret historical user data;
+* test evidence requires an unapproved model or network assumption;
+* native behavior differs across target platforms;
+* a dependency or provider has unclear support or licensing;
+* security or privacy scope has not been defined;
+* the exact source or candidate cannot be identified.
+
+Stopping is preferable to converting uncertainty into a confident status claim.

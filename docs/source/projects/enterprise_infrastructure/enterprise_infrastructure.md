@@ -85,6 +85,74 @@ Before implementation is qualified, the project still needs to resolve:
 * incident authority and operational ownership;
 * which integrations need custom Go code.
 
+## Architecture alternatives
+
+The proposed Platform Cell model should be compared with alternatives rather than presented
+as the only valid enterprise pattern:
+
+| Alternative | Advantage | Disadvantage |
+|---|---|---|
+| Managed cloud landing zones | Faster established controls and provider operations | Less portable and potentially more expensive |
+| Conventional centralized IT | Simpler ownership and purchasing | Areas may lose autonomy or add shadow platforms |
+| Independent team platforms | High local flexibility | Duplicate identity, supply chain and operations |
+| Kubernetes-first platform | Strong workload reconciliation and portability | High operational cost and weak isolation by namespace alone |
+| Platform Cell proposal | Combines shared providers with scoped Area autonomy | More implementation and governance effort than a simple lab |
+
+The selected direction is appropriate for a learning and controlled laboratory project; it
+does not prove that it is the best operating model for every organization or that a single
+host can satisfy production availability.
+
+## Evidence and claim levels
+
+| Level | Acceptable claim |
+|---|---|
+| Design | A proposed responsibility or interaction is defined |
+| Reproducible configuration | A declared profile can be rebuilt in a stated environment |
+| Functional integration | A positive cross-component contract passed |
+| Negative verification | Unauthorized or failed operations behaved as specified |
+| Operational qualification | Recovery, resources, patching and ownership passed a declared scope |
+| Enterprise production | Independent failure domains, continuity objectives and assurance are supported |
+
+A container starting or a command returning zero is not sufficient for a provider capability,
+identity boundary or production claim. Evidence must include the exact profile, versions,
+configuration and test environment.
+
+## Failure modes
+
+The initial architecture must plan for:
+
+* bootstrap identity loss;
+* DNS or time service outage;
+* storage exhaustion or corruption;
+* interrupted and repeated provisioning;
+* policy compile or distribution failure;
+* identity and certificate expiration;
+* provider licensing or support change;
+* cross-Area privilege escalation;
+* untrusted artifact promotion;
+* failed restore or backup;
+* resource exhaustion on a shared host;
+* conflicting providers for the same state.
+
+Safe failure should be explicit. An unavailable central service may degrade a new allocation
+while existing workloads remain valid, but the platform should not falsely report that issuance,
+authorization or recovery is healthy.
+
+## Verification model
+
+Qualification should use positive, negative and recovery scenarios for every provider:
+
+* positive contract behavior;
+* denied cross-Area or cross-environment behavior;
+* malformed and partial input;
+* interrupted and repeated operations;
+* provider outage and dependency recovery;
+* credential rotation and revocation;
+* backup freshness and actual restoration;
+* patch and upgrade behavior;
+* actual resource footprint;
+* decommission and retained-data behavior.
+
 
 ```{toctree}
 :maxdepth: 10

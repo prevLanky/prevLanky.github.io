@@ -5,8 +5,8 @@
 > the first public release is not yet qualified.
 >
 > The backend-oriented sections below reflect earlier architectural exploration and should not
-> be read as confirmation of the current offline-first implementation. See the current
-> [Workout App project documentation](../../../../projects/workout_app/workout_app.md).
+> be read as confirmation of the current offline-first implementation. See the
+> [current Workout App project documentation](https://github.com/prevLanky/prevLanky.github.io/blob/main/docs/source/projects/workout_app/workout_app.md).
 
 ## Overview
 

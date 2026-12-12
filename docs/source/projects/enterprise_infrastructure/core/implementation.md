@@ -146,3 +146,54 @@ The custom implementation should use:
 
 Useful initial CLI operations include `validate`, `plan`, `bootstrap`, `apply`, `status`,
 `doctor`, `upgrade`, `backup`, `restore` and explicit destructive decommission workflows.
+
+## Idempotency and failure boundaries
+
+A bootstrap or apply operation should have a stable resource identity and a clear result for
+each unit of work. Re-running the operation after success must produce no duplicate credentials,
+leases or policy objects. Re-running after partial failure must resume or report incomplete
+work rather than assuming a clean initial state.
+
+Representative failure boundaries include:
+
+* configuration validation before host changes;
+* provider planning before destructive reconciliation;
+* credential initialization before dependent providers;
+* provider readiness before allocation;
+* backup and restore prerequisites before mutation;
+* decommission confirmation before revocation or deletion.
+
+The implementation should not use an all-or-nothing transaction for operations that providers
+cannot roll back automatically. It should persist plan state and operation identifiers so an
+operator can determine what happened.
+
+## Go implementation tradeoffs
+
+Go is suitable because typed configuration, explicit concurrency and provider SDK integration
+fit this coordination role. It is not inherently safer or more declarative than a shell script
+for a host bootstrap.
+
+| Approach | Advantages | Risks |
+|---|---|---|
+| Shell + configuration management | Fast to use, broad ecosystem | Harder to type, test, retry and coordinate complex APIs |
+| Go coordinator | Typed, concurrent, testable provider boundaries | Requires maintenance and disciplined provider abstractions |
+| Infrastructure as Code | Declarative persistent infrastructure | Not a replacement for runtime lifecycle or live provider state |
+| Full orchestration platform | Strong scheduling and reconciliation | High complexity and resource cost for initial single-host scope |
+
+The custom implementation should remain thin. Provider products own their mature protocol
+behavior, while Go coordinates contracts and lifecycle.
+
+## Security and secret handling
+
+The management process needs a privileged bootstrap identity, but it should not read secrets
+that an already authorized workload can retrieve directly. Secret material should not be
+included in logs, error strings, process arguments or public plan output.
+
+On a shared host, the implementation should define:
+
+* who can execute `platformctl`;
+* how configuration files are protected;
+* where private keys are stored;
+* whether an operator or service owns generated credentials;
+* how emergency access is isolated;
+* how audit evidence is retained.

@@ -94,3 +94,53 @@ digraph area_lifecycle {
 The diagram shows logical lifecycle ownership. A physically separate production or
 high-availability deployment is only represented when independent hosts and failure domains
 are actually implemented and qualified.
+
+## Lifecycle alternatives
+
+An Area can consume Central Platform services directly or compose some dedicated services.
+The choice should be recorded rather than inferred from product autonomy:
+
+| Model | When suitable | Common risk |
+|---|---|---|
+| Direct Central Platform access | Default for shared capabilities | Weak scopes or shared credentials |
+| Area-owned provider instance | Justified latency, isolation or jurisdiction gap | Duplicate operations and state |
+| Product-owned instance | Rare product-specific software | Platform shadow and decommission cost |
+| Temporary Lab instance | Isolated bounded experiment | Experiment becomes an undocumented dependency |
+
+The Area should maintain a decision record for every exception and an expiry or review trigger.
+The default should remain central consumption until evidence proves otherwise.
+
+## Failure and isolation
+
+An Area can fail without taking down its sibling only if dependencies and resources are bounded.
+Review:
+
+* shared quotas and host capacity;
+* common provider blast radius;
+* network reachability;
+* identity and certificate dependencies;
+* storage and backup ownership;
+* shared CI or registry credentials;
+* DNS and service names;
+* policy propagation;
+* emergency access.
+
+A Lab namespace or container limit is useful but does not isolate a malicious workload from a
+host kernel, privileged service or shared credentials.
+
+## Onboarding and decommission evidence
+
+Area onboarding should produce:
+
+* approved owner and sponsor;
+* purpose and required capabilities;
+* entitlement and quota baseline;
+* network and data classification;
+* environment definitions;
+* Lab expiry rules;
+* monitoring and incident authority;
+* recovery and retention responsibilities;
+* offboarding procedure.
+
+Retirement evidence should confirm that no active allocation remains, credentials are revoked,
+data follows policy and shared providers remain healthy.

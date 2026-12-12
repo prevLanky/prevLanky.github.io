@@ -114,14 +114,31 @@ body {
 .article .graphviz {
   width: 100%;
   margin: 1.5rem 0 1.75rem;
-  padding: 1.15rem;
+  padding: 1.35rem;
   overflow-x: auto;
   border: 1px solid var(--color-border-primary);
   border-radius: 0.85rem;
   background:
-    linear-gradient(var(--color-background-primary), var(--color-background-primary)) padding-box,
-    radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 42%);
+    linear-gradient(145deg, rgba(94, 234, 212, 0.045), transparent 55%),
+    var(--color-background-secondary);
   box-shadow: var(--site-shadow);
+}
+
+.article figure.align-center:has(object.graphviz),
+.article div.graphviz:has(object.graphviz) {
+  width: 100%;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0.85rem;
+  background: var(--color-background-secondary);
+  box-shadow: var(--site-shadow);
+}
+
+.article object.graphviz {
+  display: block;
+  width: 100%;
+  min-height: 280px;
+  border: 0;
+  background: transparent;
 }
 
 .article .graphviz svg {
@@ -129,7 +146,7 @@ body {
   width: 100%;
   height: auto;
   min-height: 180px;
-  filter: saturate(0.92) contrast(1.02);
+  filter: saturate(1.08) contrast(1.04);
 }
 
 .article .graphviz p.caption {

@@ -125,3 +125,36 @@ Requirements -> Design -> Build -> Deploy -> Operate
 
 The lifecycle view should also show accountable ownership and evidence for every stage.
 A successful deployment is only one state in that lifecycle.
+
+## View consistency rules
+
+The logical, network, identity, data and deployment views must agree on names and boundaries.
+A component named in one diagram should have an owner and relationship in at least the relevant
+other views.
+
+Before a design is accepted, verify:
+
+* every service has an owner and deployment profile;
+* every data flow has authentication and authorization;
+* every trust boundary has an enforcement mechanism;
+* every privileged operation has an accountable identity;
+* every recovery dependency is reachable during restoration;
+* every external dependency has an availability assumption;
+* every label used for isolation matches the actual implementation.
+
+An inconsistency is a design defect even if every individual diagram is visually convincing.
+
+## Alternative views
+
+Not every deployment needs a full collection of every possible diagram. Choose the smallest set
+that resolves material uncertainty:
+
+* a sequence diagram for enrollment or credential issuance;
+* a network diagram for reachability and firewall policy;
+* a data-flow diagram for sensitive data;
+* a state or lifecycle diagram for allocation and decommission;
+* a deployment diagram for failure domains;
+* a trace matrix for requirements and evidence.
+
+Avoid separate diagrams that compete to define the same interface or identity. When they differ,
+identify the authoritative source and correct the outdated view.

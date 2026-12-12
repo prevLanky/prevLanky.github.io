@@ -73,3 +73,57 @@ must not silently rewrite what was performed previously.
 The repository contains substantial implementation and test infrastructure, but the complete
 product is still active development. It should not be described as a completed commercial
 product, as a fully independent security implementation or as an accepted first public release.
+
+## Evidence and status conventions
+
+| Status phrase | Allowed interpretation |
+|---|---|
+| Planned | The outcome is defined for future work and is not implemented |
+| Implemented | Source exists and a relevant test or integration path has been exercised |
+| Locally verified | A local run demonstrated behavior for the stated source and environment |
+| Native-verified | An installable candidate demonstrated behavior on the stated device |
+| Release-qualified | The exact candidate passed the complete scope declared for that release |
+
+No page should infer native or release qualification from a passing unit test. Conversely,
+a feature in source should not be treated as nonexistent merely because the public release
+has not qualified it.
+
+## Workflow alternatives and tradeoffs
+
+The same overall experience could be implemented with remote services, local data, or a
+hybrid. The public direction prioritizes offline availability:
+
+* **Account-free local first:** low barrier to entry and no mandatory network dependency;
+  requires explicit portable backup and recovery guidance;
+* **Optional cloud account:** enables backup or future synchronization; introduces identity,
+  consent, conflict and retention obligations;
+* **Live endurance telemetry:** may provide richer GPS and sensor data; is outside the initial
+  offline scope and should not be represented as implemented;
+* **AI-generated plans only:** is fast to author but weak as a source of stable domain
+  invariants; the public design prefers structured rules and bounded assistance.
+
+## Failure behavior
+
+The visible app should preserve an understandable state when:
+
+* storage is unavailable or full;
+* a write is interrupted;
+* a user exits during active recording;
+* a restore is malformed or incompatible;
+* a reference exercise or plan is missing;
+* an old record uses an obsolete unit or catalogue identity;
+* derived values cannot be recalculated.
+
+The normal UI should not conceal uncertain persistence. A retry should be idempotent and a
+restoration should remain reversible until validation and activation succeed.
+
+## Verification plan
+
+Evidence for the public overview should include:
+
+* domain tests for planning, execution and history boundaries;
+* real SQLite persistence and migration tests;
+* mounted UI tests for the main journeys;
+* native-device tests for suspension, restart and storage behavior;
+* backup, restore and export round-trips;
+* data and privacy review for local and portable data.

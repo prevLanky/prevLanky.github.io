@@ -110,3 +110,54 @@ The same environment should be explainable at several levels:
 Architecture decisions should record alternatives, rationale, consequences and revisit triggers.
 Update the public architecture when implementation proves or disproves a decision rather than
 letting architecture and implementation diverge.
+
+## Risk record
+
+A useful risk record is concise but sufficient for a decision:
+
+| Field | Purpose |
+|---|---|
+| Asset | What is being protected |
+| Scenario | How the asset could be lost or abused |
+| Actor and capability | Who or what could create the event |
+| Consequence | Technical, operational and organizational impact |
+| Existing controls | Implemented and observed safeguards |
+| Likelihood and impact | Evidence-based assessment, not a decorative score |
+| Treatment | Avoid, reduce, transfer or accept |
+| Owner | Named decision and implementation responsibility |
+| Residual risk | What remains after treatment |
+| Review trigger | Time, change or evidence that requires reassessment |
+
+A high impact with low confidence should not be hidden behind a single color or number.
+The basis for the assessment should remain reviewable.
+
+## Exceptions
+
+An exception is a time-bounded authorization to operate outside a declared control objective,
+not a permanent waiver to avoid implementation. It should include:
+
+* scope and affected systems;
+* reason and alternatives considered;
+* compensating controls;
+* expected end date or review event;
+* owner and approving authority;
+* residual risk;
+* monitoring and reporting;
+* decommission or remediation plan.
+
+Exceptions should expire, and expired exceptions should be reported rather than silently renewed.
+
+## Evidence quality
+
+Governance evidence has to prove implementation and operation:
+
+* source configuration and exact provider versions;
+* test result with environment and date;
+* positive and negative behavior;
+* owner and retention record;
+* change history;
+* incident or corrective action;
+* residual unresolved findings.
+
+A policy document, framework mapping or successful container is evidence of only the scope it
+actually demonstrates. It should not be reused to qualify another control or deployment.

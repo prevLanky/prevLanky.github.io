@@ -140,3 +140,44 @@ can evolve, but existing meanings and relevant recovery obligations must be pres
 Avoid cleanup that abandons meaningful user data or correctness guarantees in order to remove
 an old internal path. Once supported releases exist, compatibility decisions should be based on
 actual released behavior rather than retaining speculative compatibility without qualification.
+
+## Test layering strategy
+
+A lean test suite should prove behavior at the lowest useful boundary, then add only the
+integration needed to expose composition defects:
+
+* pure functions and domain invariants: unit/property tests;
+* persistence contracts: real database transactions and migrations;
+* application coordination: integration tests with real service boundaries;
+* rendered UI: interaction and accessibility tests;
+* native behavior: emulator and physical-device journeys;
+* release candidate: exact artifact and approved scope.
+
+More tests are not automatically better. Tests that duplicate state setup or assert
+implementation details can consume maintenance without detecting the original defect.
+
+## Evidence and reproducibility
+
+For every significant claim, record:
+
+* repository revision or candidate identifier;
+* platform and runtime versions;
+* dependency and build configuration;
+* setup and reset procedure;
+* independent expected result;
+* actual result and relevant logs;
+* remaining environment gaps.
+
+The public status of a claim can be less detailed than the internal evidence, but it must not
+suggest broader qualification than the evidence supports.
+
+## Common test pitfalls
+
+* mocking the storage boundary and claiming durability;
+* testing the UI with impossible domain state;
+* using implementation methods to compute expected results;
+* passing a migration with only empty data;
+* relying on wall-clock timing instead of an explicit state or clock;
+* treating an emulator-only path as physical-device evidence;
+* rerunning tests after source change without identifying the revision;
+* counting generated cases instead of distinct failure classes.

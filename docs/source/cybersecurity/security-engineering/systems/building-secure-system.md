@@ -4,7 +4,7 @@ This Markdown document provides a comprehensive guide on building a production-g
 
 ## Roles and Responsibilities
 
-Building a secure production-grade-grade system requires clear delineation of roles:
+Building a secure production-grade system requires clear delineation of roles:
 
 * **Security Architect:** Defines platform-wide architecture, business and security requirements, trust boundaries, and defense-in-depth strategies. Ensures alignment with production-grade compliance and governance.
 * **Security Engineer / System Level:** Designs and engineers subsystems to meet architecture requirements. Implements system-level controls and designs for maintainability and scalability.
@@ -266,3 +266,81 @@ Change control ensures changes are intentional, reviewed, and reversible.
 * **QA Automation:** Selenium, Cypress, JUnit, PyTest
 * **DevSecOps & CI/CD:** GitHub Actions, GitLab CI/CD, Jenkins, Aqua Security, Snyk, Terraform
 * **Dependency & Secrets Management:** Snyk, WhiteSource, HashiCorp Vault
+
+## Release assurance model
+
+Tool selection is secondary to a defined release property. A practical control stack should answer:
+
+| Assurance goal | Build-time control | Runtime or operational control | Reconciliation evidence |
+|---|---|---|---|
+| Source and contributor integrity | Protected branch and review | Signed deployment or attested artifact | Commit, approval and signature |
+| Dependency safety | Lockfile, SBOM and vulnerability scan | Registry policy and runtime inventory | Exception owner and remediation state |
+| Identity correctness | IaC policy and secret scan | Workload identity and access review | Deployed role and decision logs |
+| Configuration safety | Schema and policy validation | Drift detection and admission control | Applied configuration digest |
+| Application behavior | Unit and negative tests | API monitoring and abuse detection | Test report and security event |
+| Recovery | Backup and restore rehearsal in CI or staging | Restore, failover and incident runbook | RTO/RPO and latest restore result |
+
+Not every check must block every release. Define severity, path, exception authority and maximum
+exception age. A warning that can always be waived is not a control.
+
+## Security test strategy
+
+Use the pyramid with threat-specific cases rather than a generic percentage target:
+
+* **Unit tests:** authorization decisions, validation boundaries, parser behavior and secure state
+  transitions.
+* **Contract tests:** schema, identity claims, trust metadata and error behavior.
+* **Integration tests:** database authorization, queue replay, secret retrieval and tenant isolation.
+* **Security tests:** cross-account access, replay, expired or revoked credentials, malformed input,
+  dependency attacks and fail-closed behavior.
+* **Dynamic tests:** authenticated and unauthenticated API flows, session handling and deployment
+  configuration.
+* **Operational tests:** alerts, access review, backup restore, failover and key or certificate rollover.
+
+Tests should run in a pre-production environment that resembles the production trust model. A test
+with a highly privileged service account can pass while masking a broken user authorization check.
+Mocked dependencies are useful, but final release evidence should include a deployed environment or
+equivalent infrastructure policy validation.
+
+## Common pitfalls
+
+* Calling an architecture requirement implemented because a library or cloud service exists.
+* Treating TLS as authentication or a network zone as authorization.
+* Granting CI/CD, debugging and runtime workloads the same identity.
+* Running scanners but not enforcing or remediating findings.
+* Relying on a secret manager while copying credentials into logs or build artifacts.
+* Skipping negative authorization tests because positive flows are easier.
+* Deploying configuration without an owner, rollback or drift check.
+* Measuring patch count instead of the age and exposure of affected runtime components.
+* Creating a long-lived exception without a compensating control or expiry.
+* Assuming a backup works without restoring and validating application state.
+
+## Failure-mode matrix
+
+| Dependency or control failure | Safe behavior | Detection | Recovery evidence |
+|---|---|---|---|
+| Identity provider unavailable | Preserve read-only or existing sessions only where policy permits; block elevation and new enrollment | Authentication failure rate and authorization mode | Provider restore and controlled revalidation |
+| Secret unavailable | Fail start or dependent action, not silently use an embedded default | Startup and retrieval metrics | Secret rotation and successful restart |
+| Policy service unavailable | Fail closed for privileged or external actions; document read-only mode | Policy latency, timeout and decision fallback | Policy restore and decision replay |
+| Dependency registry unavailable | Keep existing approved artifact; do not rebuild silently | Registry availability and provenance mismatch | Rebuild or approved promotion |
+| Queue or async dependency unavailable | Bound work and reject or retain intake explicitly | Queue lag and dropped or duplicate events | Replay reconciliation |
+| Security scanner unavailable | Do not auto-promote unscanned production artifacts | Pipeline gate and backlog age | Retest and release approval |
+| Audit service unavailable | Block security-sensitive actions or preserve local tamper-evident evidence | Log gap, sequence and delivery rate | Log recovery and integrity reconciliation |
+| Backup region unavailable | Reduce writes or activate an approved alternate if state can be consistent | Replication lag and region health | Failover test and data reconciliation |
+
+## Evidence and sign-off
+
+Release sign-off should be a traceable decision, not a status label. It should include:
+
+* artifact identity and source commit;
+* deployed configuration and policy version;
+* review and approval identity;
+* test and scan results for the exact artifact;
+* exception, owner and expiry;
+* rollback target and re-entry criteria;
+* residual-risk owner.
+
+Authoritative starting points include [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/),
+[NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final), [NIST CSF](https://csrc.nist.gov/pubs/cswp/29/final)
+and [OWASP SAMM](https://owasp.org/www-project-samm/). Organizations should adapt those references
+to a documented threat model and legal or regulatory requirements.

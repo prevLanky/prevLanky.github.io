@@ -87,3 +87,49 @@ release is still under development. The project should not currently be describe
 
 Public updates should distinguish source evidence, test evidence and native release evidence,
 and should be revised when the repository snapshot changes.
+
+## Evidence package
+
+Each verification claim should contain enough information to reproduce or challenge it:
+
+| Field | Example |
+|---|---|
+| Claim | Interrupted workout finalization is retried without duplicate history |
+| Source revision | Repository commit or exact candidate |
+| Scope | Android test build and SQLite implementation |
+| Environment | OS, runtime, device/emulator, dependency versions |
+| Procedure | Setup, operation, interruption and re-entry |
+| Expected independent result | One completed session with one derived result |
+| Actual result | Exact observed outcome, not only pass/fail |
+| Remaining risks | Platform or device coverage not exercised |
+
+This package should remain private for secrets or assets that are not safe to publish, but
+the public claim must still state which evidence exists.
+
+## Release gate
+
+A candidate can qualify for the initial public scope only after:
+
+* source and type checks pass on the candidate;
+* domain and persistence tests cover declared state transitions;
+* mounted UI tests exercise the core journeys;
+* native builds install and restart on the stated targets;
+* backup, restore and export recovery are tested;
+* destructive and interrupted operations are safe;
+* privacy and security boundaries are reviewed;
+* no critical unresolved defect contradicts the claimed scope;
+* documentation and release notes match the candidate.
+
+A release gate should not be inferred from CI configuration. The active workflow, exact
+artifact and public status must be established separately.
+
+## Common verification mistakes
+
+* treating a mock as real persistence;
+* asserting a UI label without exercising the underlying state transition;
+* comparing a result produced by the same function as the implementation;
+* reusing a passing historical run after source changes;
+* testing only happy paths;
+* performing repeated operations only after a prior success, not after uncertainty;
+* calling synthetic long-run behavior physiological evidence;
+* claiming Android and iOS support from one platform build.

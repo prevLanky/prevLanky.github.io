@@ -87,3 +87,50 @@ for supported native platforms. That includes:
 Future connected functionality remains outside the current offline milestone. Synchronization,
 identity, conflict resolution and remote authority introduce separate responsibilities that
 should be evaluated against established local behavior.
+
+## Engineering tradeoffs
+
+The project has to balance several incompatible goals:
+
+| Goal | Benefit | Cost or risk |
+|---|---|---|
+| Local-first simplicity | Offline availability and low setup | Backup, portability and future sync must be explicit |
+| Strong invariants | Predictable data and behavior | Excessive abstraction can constrain useful training |
+| Reuse | Less duplicate logic | Shared modules can become accidental domain owners |
+| Agent acceleration | Faster bounded implementation | Incorrect assumptions can propagate quickly |
+| Rich training intelligence | Personalization | Greater explainability and evidence requirements |
+| Fast delivery | Earlier feedback | Incomplete native, recovery and release evidence |
+
+Tradeoffs should be resolved in source and contracts, not merely in a status report. A feature
+that weakens history correctness or recovery guarantees is not complete even if it is visually
+usable.
+
+## Failure modes in the engineering process
+
+The process can fail without crashing the application:
+
+* a plan interprets an intended design as completed implementation;
+* a test duplicates production rules and validates only itself;
+* an agent changes a shared model without updating all consumers;
+* architecture review becomes a restatement instead of source-based criticism;
+* a passing mobile unit test is used as release evidence;
+* stale documentation remains authoritative after implementation changes;
+* cleanup removes compatibility or recovery behavior.
+
+The controls are current-source review, independent evidence, exact candidate qualification and
+explicit remaining gaps.
+
+## Definition of engineering progress
+
+Progress is not measured by line count or generated test count. It is measured when a declared
+behavior is implemented, consumed by its downstream boundaries and supported by evidence for
+the intended platform.
+
+Useful checkpoints include:
+
+* source and contract consistency;
+* real persistence and retry behavior;
+* visible and accessible user-flow behavior;
+* native build and device evidence;
+* unresolved defects and risks;
+* documentation that matches the current revision.

@@ -105,3 +105,75 @@ through a custom provisioning proxy.
 iam_platform/iam_platform
 provider_capabilities
 ```
+
+## Capability lifecycle
+
+A provider should pass a lifecycle gate before it is treated as available:
+
+```text
+Need and owner
+  -> contract and threat model
+  -> provider selection
+  -> installation profile
+  -> functional and negative tests
+  -> monitoring and recovery
+  -> upgrade and patch evidence
+  -> production qualification or residual risk
+```
+
+The gate prevents a provider from becoming a permanent dependency merely because a successful
+installation was observed. Licensing, resource footprint and operational support are part of
+the capability even if they are not visible in a unit test.
+
+## Provider alternatives
+
+No provider list is a permanent recommendation. Candidate products should be measured against:
+
+* identity and protocol requirements;
+* supported versions and security fixes;
+* licensing and source-availability terms;
+* CPU, memory and storage footprint;
+* offline and isolated operation;
+* backup and restore model;
+* upgrade and migration path;
+* API and automation support;
+* available expertise and support;
+* actual failure and isolation behavior.
+
+The first profile should optimize for demonstrated correctness and a small support burden,
+not maximum feature count. A mature external provider is preferable to a custom protocol
+implementation unless a real contract gap justifies custom code.
+
+## Failure modes
+
+The Central Platform should define behavior for:
+
+* provider API unavailable;
+* identity or Trust provider unavailable;
+* stale or failed policy distribution;
+* certificate or credential expiration;
+* storage or disk exhaustion;
+* interrupted reconciliation;
+* duplicate allocation request;
+* partial provider restoration;
+* licensing or entitlement loss;
+* resource quota exhaustion;
+* supply-chain artifact revocation.
+
+The provider contract should identify whether a consumer can continue with cached state,
+must fail closed or is not permitted to start.
+
+## Verification priorities
+
+Central provider evidence should include:
+
+* real positive and denied requests;
+* cross-Area isolation;
+* credential issuance and revocation;
+* policy fail-open/fail-closed behavior;
+* interruption and idempotency;
+* provider backup and restore;
+* resource usage and headroom;
+* upgrade and downgrade behavior;
+* decommission and retained-data handling;
+* monitoring and audit coverage.
