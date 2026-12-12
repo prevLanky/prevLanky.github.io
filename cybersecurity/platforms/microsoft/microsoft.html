@@ -1,0 +1,869 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="next" title="Microsoft services" href="services/services.html"><link rel="prev" title="Platforms" href="../platforms.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Microsoft - mygithubpages documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=358c5233" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #0f766e;
+  --color-brand-content: #0f766e;
+  --color-foreground-primary: #0f172a;
+  --color-foreground-secondary: #475569;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-background-hover: #eef5f4;
+  --color-border-primary: #dbe4e1;
+  --color-border-secondary: #e8efec;
+  --color-api-background: #f1f5f9;
+  --color-api-name: #0f766e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #5eead4;
+  --color-foreground-primary: #e2e8f0;
+  --color-foreground-secondary: #94a3b8;
+  --color-background-primary: #0b1120;
+  --color-background-secondary: #111827;
+  --color-background-hover: #172033;
+  --color-border-primary: #263449;
+  --color-border-secondary: #1e293b;
+  --color-api-background: #111827;
+  --color-api-name: #5eead4;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #5eead4;
+  --color-foreground-primary: #e2e8f0;
+  --color-foreground-secondary: #94a3b8;
+  --color-background-primary: #0b1120;
+  --color-background-secondary: #111827;
+  --color-background-hover: #172033;
+  --color-border-primary: #263449;
+  --color-border-secondary: #1e293b;
+  --color-api-background: #111827;
+  --color-api-name: #5eead4;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">mygithubpages  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  
+  <span class="sidebar-brand-text">mygithubpages  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../cybersecurity.html">Cybersecurity</a><input aria-label="Toggle navigation of Cybersecurity" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../platforms.html">Platforms</a><input aria-label="Toggle navigation of Platforms" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 current has-children current-page"><a class="current reference internal" href="#">Microsoft</a><input aria-label="Toggle navigation of Microsoft" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="services/services.html">Microsoft services</a><input aria-label="Toggle navigation of Microsoft services" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="services/azure/azure.html">Azure</a><input aria-label="Toggle navigation of Azure" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6 has-children"><a class="reference internal" href="services/azure/compute/compute.html">Compute</a><input aria-label="Toggle navigation of Compute" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l7"><a class="reference internal" href="services/azure/compute/virtual_machines/virtual_machines.html">Azure Virtual Machines</a></li>
+<li class="toctree-l7 has-children"><a class="reference internal" href="services/azure/compute/containers/containers.html">Containers</a><input aria-label="Toggle navigation of Containers" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/compute/containers/container/container.html">Containers</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html">Azure Kubernetes Service (AKS) Confidential Containers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/networking/networking.html">Azure networking and segmentation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/identity/identity.html">Microsoft Entra ID</a></li>
+<li class="toctree-l6 has-children"><a class="reference internal" href="services/azure/security/security.html">Security</a><input aria-label="Toggle navigation of Security" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l7"><a class="reference internal" href="services/azure/security/defender/defender.html">Microsoft Defender for Cloud</a></li>
+<li class="toctree-l7"><a class="reference internal" href="services/azure/security/sentinel/sentinel.html">Microsoft Sentinel</a></li>
+<li class="toctree-l7"><a class="reference internal" href="services/azure/security/key_vault/key_vault.html">Azure Key Vault</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="services/defender/defender.html">Defender</a><input aria-label="Toggle navigation of Defender" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="services/defender/endpoint/endpoint.html">Microsoft Defender for Endpoints</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="cve_writeups/cve_writeups.html">CVE Writeups</a><input aria-label="Toggle navigation of CVE Writeups" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html">CVE-2024-21403</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../security-engineering/security-engineering.html">Security Engineering</a><input aria-label="Toggle navigation of Security Engineering" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../security-engineering/systems/systems.html">Systems</a><input aria-label="Toggle navigation of Systems" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/internal_dev_platform.html">Internal Development Platform</a><input aria-label="Toggle navigation of Internal Development Platform" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html">Secure Internal Developer Platform</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#what-is-this-platform">What is this platform?</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#relationship-to-other-platforms">Relationship to Other Platforms</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#platform-boundaries">Platform Boundaries</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#purpose">Purpose</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#multi-department-architecture">Multi-Department Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#central-governance-local-execution">Central Governance, Local Execution</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#templates">Templates</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#template-governance">Template Governance</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#golden-paths">Golden Paths</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#secure-systems-engineering-approach">Secure Systems Engineering Approach</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#security-objectives">Security Objectives</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#threat-modeling">Threat Modeling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#trust-boundaries">Trust Boundaries</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#zero-trust-principles">Zero Trust Principles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#security-requirements">Security Requirements</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#infrastructure-abstraction">Infrastructure Abstraction</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#one-click-platform-deployment">One-Click Platform Deployment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#configuration-as-code">Configuration as Code</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#secure-development-lifecycle">Secure Development Lifecycle</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#security-by-design-principles">Security by Design Principles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#development-strategy">Development Strategy</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#operational-model">Operational Model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#design-philosophy">Design Philosophy</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#final-architecture-concept">Final Architecture Concept</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/internal_dev_platform/overview.html#project-goal">Project Goal</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../security-engineering/systems/iam_system/iam_system.html">IAM System</a><input aria-label="Toggle navigation of IAM System" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/iam_system/iam_architecture.html">IAM Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/iam_system/iam_architecture.html#centralized-authorization-architecture">Centralized Authorization Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/iam_system/iam_architecture.html#decentralized-federated-iam-architecture">Decentralized / Federated IAM Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/iam_system/iam_architecture.html#comparison-of-iam-architectures">Comparison of IAM Architectures</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../security-engineering/systems/workout_app/workout_app.html">Workout Mobile Application</a><input aria-label="Toggle navigation of Workout Mobile Application" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html">Workout Application</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#purpose">Purpose</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#design-principles">Design Principles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#application-scope">Application Scope</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#users">Users</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#workout-of-the-day">Workout of the Day</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#training-plans">Training Plans</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#exercise-database">Exercise Database</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#strength-training">Strength Training</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#cycling">Cycling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#running">Running</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#workout-tracking">Workout Tracking</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#progression">Progression</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#deloading">Deloading</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#custom-training-plans">Custom Training Plans</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#body-composition">Body Composition</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#statistics">Statistics</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#application-architecture">Application Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#mobile-application">Mobile Application</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#backend">Backend</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#authentication">Authentication</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#authorization">Authorization</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#data-model">Data Model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#shared-and-user-specific-data">Shared and User-Specific Data</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#storage">Storage</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#data-privacy">Data Privacy</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#environment-separation">Environment Separation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#development-environment">Development Environment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#development-data">Development Data</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#staging-environment">Staging Environment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#production-environment">Production Environment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#network-architecture">Network Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#application-data-flow">Application Data Flow</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#security-boundaries">Security Boundaries</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#application-lifecycle">Application Lifecycle</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#future-expansion">Future Expansion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../security-engineering/systems/workout_app/overview.html#final-architecture">Final Architecture</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../security-engineering/systems/provisioning-platform.html">Infrastructure Provisioning Platform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../security-engineering/systems/seed-server.html">Seed and management server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../security-engineering/systems/os-image-builder.html">OS Image Builder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../security-engineering/systems/building-secure-system.html">Building a Secure, Production-Grade Web Application (From Idea to Production)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../security-engineering/systems/file-processing.html">File Processing System</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../threat-modeling.html">Threat modelling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../risk-and-assurance.html">Risk and assurance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../glossary.html">Security glossary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../architecture-and-trust-boundaries.html">Architecture and trust boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../data-protection-and-privacy.html">Data protection and privacy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../secure-deployment-and-change-control.html">Secure deployment and change control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../supply-chain-security.html">Supply-chain security</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../logging-detection-and-incident-response.html">Logging, detection and incident response</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../programming/programming.html">Programming</a><input aria-label="Toggle navigation of Programming" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../programming/cpp/cpp.html">C++</a><input aria-label="Toggle navigation of C++" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../programming/python/python.html">Python</a><input aria-label="Toggle navigation of Python" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/python/theory/theory.html">Theory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../programming/python/codesnippets/codesnippets.html">Codesnippets</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../programming/python/guides/guides.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../programming/python/guides/web/web.html">Web</a><input aria-label="Toggle navigation of Web" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../programming/python/guides/web/basic-fastapi-website.html">How to setup basic FastAPI website</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../projects/projects.html">Projects</a><input aria-label="Toggle navigation of Projects" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../projects/enterprise_infrastructure/enterprise_infrastructure.html">Enterprise infrastructure</a><input aria-label="Toggle navigation of Enterprise infrastructure" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../projects/enterprise_infrastructure/index/index.html">Introduction</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../projects/enterprise_infrastructure/core/core.html">Overview — Enterprise Architecture Concept</a><input aria-label="Toggle navigation of Overview — Enterprise Architecture Concept" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../projects/enterprise_infrastructure/core/implementation.html">Deployment and Go implementation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../projects/enterprise_infrastructure/core/governance.html">Governance, risk and operational qualification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../projects/enterprise_infrastructure/core/testing.html">Testing and operational qualification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../projects/enterprise_infrastructure/core/cell-model.html">Cell model and service contracts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../projects/enterprise_infrastructure/core/architecture-views.html">Architecture views and trust boundaries</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../projects/enterprise_infrastructure/central_platform/central_platform.html">Central Platform</a><input aria-label="Toggle navigation of Central Platform" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../projects/enterprise_infrastructure/central_platform/iam_platform/iam_platform.html">IAM Platform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../projects/enterprise_infrastructure/central_platform/provider_capabilities.html">Provider-cell capabilities</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../projects/enterprise_infrastructure/area_platform/area_platform.html">Area Platform</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../projects/workout_app/workout_app.html">Workout App</a><input aria-label="Toggle navigation of Workout App" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../projects/workout_app/index/index.html">Project overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../projects/workout_app/architecture/architecture.html">Application architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../projects/workout_app/engineering/engineering.html">Engineering approach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../projects/workout_app/product/product.html">Product workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../projects/workout_app/engineering/training-intelligence.html">Training intelligence boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../projects/workout_app/engineering/quality-and-limitations.html">Quality, limitations and release caveats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../projects/workout_app/engineering/lessons-and-direction.html">Engineering lessons and future direction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../projects/workout_app/verification/verification.html">Verification and release status</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/prevLanky/prevLanky.github.io/blob/main/docs/source/cybersecurity/platforms/microsoft/microsoft.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/prevLanky/prevLanky.github.io/edit/main/docs/source/cybersecurity/platforms/microsoft/microsoft.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="microsoft">
+<h1>Microsoft<a class="headerlink" href="#microsoft" title="Link to this heading">¶</a></h1>
+<p>Microsoft security spans identity, endpoint, cloud posture, data protection, workload security,
+security operations and application integration. Many products complement rather than replace
+one another.</p>
+<section id="platform-map">
+<h2>Platform map<a class="headerlink" href="#platform-map" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Capability</p></th>
+<th class="head"><p>Example Microsoft products</p></th>
+<th class="head"><p>Primary security value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Identity and access</p></td>
+<td><p>Microsoft Entra ID, Entra Permissions Management, Entra Private Access</p></td>
+<td><p>Authentication, authorization, governance and managed identities</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cloud infrastructure protection</p></td>
+<td><p>Microsoft Defender for Cloud</p></td>
+<td><p>Cloud posture, workload protection, recommendations and alerts</p></td>
+</tr>
+<tr class="row-even"><td><p>Endpoint protection</p></td>
+<td><p>Microsoft Defender for Endpoint</p></td>
+<td><p>Prevention, endpoint detection and response, vulnerability management</p></td>
+</tr>
+<tr class="row-odd"><td><p>Security operations</p></td>
+<td><p>Microsoft Sentinel, Microsoft Defender XDR</p></td>
+<td><p>Log collection, correlation, hunting, incident response and automation</p></td>
+</tr>
+<tr class="row-even"><td><p>Secrets and cryptography</p></td>
+<td><p>Azure Key Vault, Managed HSM</p></td>
+<td><p>Controlled storage and use of keys, secrets and certificates</p></td>
+</tr>
+<tr class="row-odd"><td><p>Network protection</p></td>
+<td><p>Azure Virtual Network, Firewall, Front Door, Private Link</p></td>
+<td><p>Segmentation, filtering, private connectivity and traffic protection</p></td>
+</tr>
+<tr class="row-even"><td><p>Data and application protection</p></td>
+<td><p>Microsoft Purview, Defender for Cloud Apps, Defender for Office 365</p></td>
+<td><p>Data governance, SaaS visibility and workload-specific controls</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="how-the-services-work-together">
+<h2>How the services work together<a class="headerlink" href="#how-the-services-work-together" title="Link to this heading">¶</a></h2>
+<p>Microsoft Entra establishes identities and makes access decisions. Azure resources use network
+security groups, firewalls, private endpoints and resource authorization to constrain exposure.
+Defender for Cloud evaluates cloud configuration and workload risk, while Defender for Endpoint
+protects and reports on managed endpoints. Microsoft Sentinel and Defender XDR collect and
+correlate signals to support investigation and response.</p>
+<p>The integration is strongest when products share a clear data and ownership model. Avoid
+assuming that:</p>
+<ul class="simple">
+<li><p>enabling a service automatically protects every resource;</p></li>
+<li><p>a recommendation is an implemented control;</p></li>
+<li><p>endpoint protection proves cloud workload security;</p></li>
+<li><p>a SIEM ingestion license proves useful detection coverage;</p></li>
+<li><p>security alerts prove that an incident has been contained.</p></li>
+</ul>
+<p>Licensing, tenant configuration, agent coverage, data connectors and retention all affect real
+capability. Operational teams should record those dependencies for each critical workload.</p>
+</section>
+<section id="selection-by-objective">
+<h2>Selection by objective<a class="headerlink" href="#selection-by-objective" title="Link to this heading">¶</a></h2>
+<p>Use a capability matrix before a product purchase or deployment:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Objective</p></th>
+<th class="head"><p>Microsoft capability</p></th>
+<th class="head"><p>Important limitation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Human and workload identity</p></td>
+<td><p>Microsoft Entra ID</p></td>
+<td><p>Tenant, conditional policies and application authorization still require design</p></td>
+</tr>
+<tr class="row-odd"><td><p>Azure resource posture</p></td>
+<td><p>Defender for Cloud</p></td>
+<td><p>Recommendations do not prove all resources or workloads are protected</p></td>
+</tr>
+<tr class="row-even"><td><p>Endpoint investigation</p></td>
+<td><p>Defender for Endpoint</p></td>
+<td><p>Coverage depends on supported operating systems, enrollment and licensing</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cross-source detection</p></td>
+<td><p>Microsoft Sentinel</p></td>
+<td><p>Log source, connector and retention coverage determine usefulness</p></td>
+</tr>
+<tr class="row-even"><td><p>Secret lifecycle</p></td>
+<td><p>Azure Key Vault</p></td>
+<td><p>Identity, network and recovery policy remain customer responsibilities</p></td>
+</tr>
+<tr class="row-odd"><td><p>Private cloud networking</p></td>
+<td><p>Azure VNets and Private Link</p></td>
+<td><p>DNS, route and firewall behavior must be tested</p></td>
+</tr>
+<tr class="row-even"><td><p>Supply-chain and dev security</p></td>
+<td><p>Defender for DevOps and repository integrations</p></td>
+<td><p>Findings require an owner and promotion or remediation policy</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="licensing-and-coverage-traps">
+<h2>Licensing and coverage traps<a class="headerlink" href="#licensing-and-coverage-traps" title="Link to this heading">¶</a></h2>
+<p>A feature name does not establish the plan, region or product scope. Before relying on a service,
+record:</p>
+<ul class="simple">
+<li><p>plan and SKU;</p></li>
+<li><p>tenant and subscription;</p></li>
+<li><p>resource or endpoint onboarding;</p></li>
+<li><p>agent or connector health;</p></li>
+<li><p>retention and log destination;</p></li>
+<li><p>API and automation license;</p></li>
+<li><p>feature preview status;</p></li>
+<li><p>support and data-handling terms;</p></li>
+<li><p>whether the feature is included or priced separately.</p></li>
+</ul>
+<p>If a dashboard represents only selected resources, it can hide a larger risk. A secure-score
+summary should never be read as a complete asset, exposure or compliance inventory.</p>
+</section>
+<section id="design-for-integration">
+<h2>Design for integration<a class="headerlink" href="#design-for-integration" title="Link to this heading">¶</a></h2>
+<p>Microsoft services are strongest when data and response ownership are explicit:</p>
+<ol class="arabic simple">
+<li><p>Entra defines or authenticates an identity.</p></li>
+<li><p>Azure RBAC or application policy decides what the identity may do.</p></li>
+<li><p>Networking and resource configuration limit the accessible path.</p></li>
+<li><p>Defender and Azure logs collect configuration or runtime evidence.</p></li>
+<li><p>Sentinel or Defender XDR correlates the evidence.</p></li>
+<li><p>A named owner triages, remediates or accepts the result.</p></li>
+<li><p>The change and resulting evidence feed the next architecture review.</p></li>
+</ol>
+<p>This chain can fail at any stage. A service that emits an alert without an alert owner is
+collecting information, not operating an incident capability.</p>
+</section>
+<section id="practical-review-sequence">
+<h2>Practical review sequence<a class="headerlink" href="#practical-review-sequence" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Inventory and ownership:</strong> identify the tenant, subscriptions, resource groups, workloads,
+network zones, identities and accountable operators.</p></li>
+<li><p><strong>Architecture:</strong> separate management, identity, network, data and workload planes. Document
+trust boundaries and the paths by which secrets or privileged actions cross them.</p></li>
+<li><p><strong>Deployment evidence:</strong> collect configuration exports, policy results, deployment logs,
+identity role assignments and agent or sensor health.</p></li>
+<li><p><strong>Behavior:</strong> test whether intended controls operate under normal use and during failure.
+Configuration that exists in a portal is not evidence of workload behavior.</p></li>
+<li><p><strong>Operations:</strong> confirm alert ownership, retention, patch and incident processes, and regular
+exception review.</p></li>
+</ol>
+<p>The following caveat is common to all Microsoft cloud and endpoint controls: a product
+recommendation or dashboard state describes one layer of evidence. Closure of a security finding
+requires a workload-specific control, an identified owner and a verified outcome.</p>
+<p>References:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://learn.microsoft.com/en-us/azure/security/">Microsoft Cloud Security Documentation</a></p></li>
+<li><p><a class="reference external" href="https://learn.microsoft.com/en-us/security/">Microsoft Security documentation</a></p></li>
+</ul>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="services/services.html">Microsoft services</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="services/services.html#service-evaluation-criteria">Service evaluation criteria</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="services/azure/azure.html">Azure</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="services/azure/azure.html#shared-responsibility-model">Shared responsibility model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="services/azure/azure.html#review-layers">Review layers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="services/azure/azure.html#security-architecture-conventions">Security architecture conventions</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="services/azure/compute/compute.html">Compute</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/compute/compute.html#selection-and-threat-model-lens">Selection and threat-model lens</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="services/azure/compute/virtual_machines/virtual_machines.html">Azure Virtual Machines</a><ul>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/compute/virtual_machines/virtual_machines.html#core-components">Core components</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/compute/virtual_machines/virtual_machines.html#architecture-and-trust-boundaries">Architecture and trust boundaries</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/compute/virtual_machines/virtual_machines.html#security-baseline">Security baseline</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/compute/virtual_machines/virtual_machines.html#secure-access-pattern">Secure access pattern</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/compute/virtual_machines/virtual_machines.html#common-mistakes">Common mistakes</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/compute/virtual_machines/virtual_machines.html#failure-modes-and-verification">Failure modes and verification</a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="services/azure/compute/containers/containers.html">Containers</a><ul>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/compute/containers/containers.html#supply-chain-trust-model">Supply-chain trust model</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/compute/containers/containers.html#operational-and-security-failure-modes">Operational and security failure modes</a><ul>
+<li class="toctree-l9"><a class="reference internal" href="services/azure/compute/containers/container/container.html">Containers</a><ul>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/container/container.html#container-security-lifecycle">Container security lifecycle</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/container/container.html#baseline-controls">Baseline controls</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/container/container.html#container-apps-and-kubernetes">Container Apps and Kubernetes</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/container/container.html#threat-model">Threat model</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/container/container.html#common-mistakes">Common mistakes</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/container/container.html#verification-pattern">Verification pattern</a></li>
+</ul>
+</li>
+<li class="toctree-l9"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html">Azure Kubernetes Service (AKS) Confidential Containers</a><ul>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html#how-it-fits-the-aks-architecture">How it fits the AKS architecture</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html#protection-model">Protection model</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html#when-to-use-it">When to use it</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html#pros">Pros</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html#cons-and-limitations">Cons and limitations</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html#threat-model">Threat model</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html#security-architecture">Security architecture</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html#configuration-approach">Configuration approach</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html#common-mistakes">Common mistakes</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html#failure-modes">Failure modes</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html#verification-and-evidence">Verification and evidence</a></li>
+<li class="toctree-l10"><a class="reference internal" href="services/azure/compute/containers/azure_kub_service/azure_kub_service.html#references">References</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="services/azure/networking/networking.html">Azure networking and segmentation</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/networking/networking.html#main-components">Main components</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/networking/networking.html#segmentation-pattern">Segmentation pattern</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/networking/networking.html#baseline-security-checks">Baseline security checks</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/networking/networking.html#failure-modes-and-compensating-controls">Failure modes and compensating controls</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/networking/networking.html#verification-checklist">Verification checklist</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="services/azure/identity/identity.html">Microsoft Entra ID</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/identity/identity.html#identity-types">Identity types</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/identity/identity.html#core-controls">Core controls</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/identity/identity.html#managed-identity-pattern">Managed identity pattern</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/identity/identity.html#common-failure-modes">Common failure modes</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/identity/identity.html#decision-and-verification-guidance">Decision and verification guidance</a></li>
+</ul>
+</li>
+<li class="toctree-l5"><a class="reference internal" href="services/azure/security/security.html">Security</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/security/security.html#service-selection">Service selection</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/azure/security/security.html#evidence-model">Evidence model</a><ul>
+<li class="toctree-l7"><a class="reference internal" href="services/azure/security/defender/defender.html">Microsoft Defender for Cloud</a><ul>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/defender/defender.html#security-capabilities">Security capabilities</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/defender/defender.html#control-flow">Control flow</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/defender/defender.html#using-secure-score-responsibly">Using Secure Score responsibly</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/defender/defender.html#deployment-and-coverage-model">Deployment and coverage model</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/defender/defender.html#common-failure-modes">Common failure modes</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/defender/defender.html#verification">Verification</a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="services/azure/security/sentinel/sentinel.html">Microsoft Sentinel</a><ul>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/sentinel/sentinel.html#operating-pipeline">Operating pipeline</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/sentinel/sentinel.html#design-considerations">Design considerations</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/sentinel/sentinel.html#detection-engineering">Detection engineering</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/sentinel/sentinel.html#common-failure-modes">Common failure modes</a></li>
+</ul>
+</li>
+<li class="toctree-l7"><a class="reference internal" href="services/azure/security/key_vault/key_vault.html">Azure Key Vault</a><ul>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/key_vault/key_vault.html#vault-object-types">Vault object types</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/key_vault/key_vault.html#access-and-network-model">Access and network model</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/key_vault/key_vault.html#operational-controls">Operational controls</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/key_vault/key_vault.html#threat-model">Threat model</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/key_vault/key_vault.html#common-mistakes">Common mistakes</a></li>
+<li class="toctree-l8"><a class="reference internal" href="services/azure/security/key_vault/key_vault.html#verification">Verification</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="services/defender/defender.html">Defender</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="services/defender/defender.html#domain-map">Domain map</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="services/defender/endpoint/endpoint.html">Microsoft Defender for Endpoints</a><ul>
+<li class="toctree-l6"><a class="reference internal" href="services/defender/endpoint/endpoint.html#core-capabilities">Core capabilities</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/defender/endpoint/endpoint.html#endpoint-data-flow">Endpoint data flow</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/defender/endpoint/endpoint.html#deployment-considerations">Deployment considerations</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/defender/endpoint/endpoint.html#threat-and-coverage-boundaries">Threat and coverage boundaries</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/defender/endpoint/endpoint.html#common-failure-modes">Common failure modes</a></li>
+<li class="toctree-l6"><a class="reference internal" href="services/defender/endpoint/endpoint.html#verification">Verification</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cve_writeups/cve_writeups.html">CVE Writeups</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cve_writeups/cve_writeups.html#review-structure">Review structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cve_writeups/cve_writeups.html#evidence-standard">Evidence standard</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html">CVE-2024-21403</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#vendor-facts">Vendor facts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#scope-and-prerequisites">Scope and prerequisites</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#direct-exposure">Direct exposure</a></li>
+<li class="toctree-l5"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#indirect-exposure">Indirect exposure</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#vulnerability-type-and-impact">Vulnerability type and impact</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#exploitation-scenario">Exploitation scenario</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#remediation">Remediation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#compensating-controls">Compensating controls</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#network-and-workload-exposure">Network and workload exposure</a></li>
+<li class="toctree-l5"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#kubernetes-and-workload-identity">Kubernetes and workload identity</a></li>
+<li class="toctree-l5"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#azure-and-secret-protection">Azure and secret protection</a></li>
+<li class="toctree-l5"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#detection-and-operations">Detection and operations</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#detection">Detection</a><ul>
+<li class="toctree-l5"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#azure">Azure</a></li>
+<li class="toctree-l5"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#kubernetes">Kubernetes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#host-and-runtime">Host and runtime</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#verification">Verification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#recognizing-possible-exploitation">Recognizing possible exploitation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="cve_writeups/content/cve-2024-21403.html#architecture-decisions-that-reduce-impact">Architecture decisions that reduce impact</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="services/services.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Microsoft services</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../platforms.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Platforms</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, prevLanky
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Microsoft</a><ul>
+<li><a class="reference internal" href="#platform-map">Platform map</a></li>
+<li><a class="reference internal" href="#how-the-services-work-together">How the services work together</a></li>
+<li><a class="reference internal" href="#selection-by-objective">Selection by objective</a></li>
+<li><a class="reference internal" href="#licensing-and-coverage-traps">Licensing and coverage traps</a></li>
+<li><a class="reference internal" href="#design-for-integration">Design for integration</a></li>
+<li><a class="reference internal" href="#practical-review-sequence">Practical review sequence</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js?v=8a448e45"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../_static/theme-default.js?v=826ae36a"></script>
+    </body>
+</html>

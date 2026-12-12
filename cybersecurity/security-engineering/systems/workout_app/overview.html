@@ -1,0 +1,1767 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../../genindex.html"><link rel="search" title="Search" href="../../../../search.html"><link rel="next" title="Infrastructure Provisioning Platform" href="../provisioning-platform.html"><link rel="prev" title="Workout Mobile Application" href="workout_app.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Workout Application - mygithubpages documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=358c5233" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #0f766e;
+  --color-brand-content: #0f766e;
+  --color-foreground-primary: #0f172a;
+  --color-foreground-secondary: #475569;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-background-hover: #eef5f4;
+  --color-border-primary: #dbe4e1;
+  --color-border-secondary: #e8efec;
+  --color-api-background: #f1f5f9;
+  --color-api-name: #0f766e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #5eead4;
+  --color-foreground-primary: #e2e8f0;
+  --color-foreground-secondary: #94a3b8;
+  --color-background-primary: #0b1120;
+  --color-background-secondary: #111827;
+  --color-background-hover: #172033;
+  --color-border-primary: #263449;
+  --color-border-secondary: #1e293b;
+  --color-api-background: #111827;
+  --color-api-name: #5eead4;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #5eead4;
+  --color-foreground-primary: #e2e8f0;
+  --color-foreground-secondary: #94a3b8;
+  --color-background-primary: #0b1120;
+  --color-background-secondary: #111827;
+  --color-background-hover: #172033;
+  --color-border-primary: #263449;
+  --color-border-secondary: #1e293b;
+  --color-api-background: #111827;
+  --color-api-name: #5eead4;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../../index.html"><div class="brand">mygithubpages  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../../index.html">
+  
+  <span class="sidebar-brand-text">mygithubpages  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../../cybersecurity.html">Cybersecurity</a><input aria-label="Toggle navigation of Cybersecurity" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/platforms.html">Platforms</a><input aria-label="Toggle navigation of Platforms" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../platforms/microsoft/microsoft.html">Microsoft</a><input aria-label="Toggle navigation of Microsoft" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../platforms/microsoft/services/services.html">Microsoft services</a><input aria-label="Toggle navigation of Microsoft services" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../../../platforms/microsoft/services/azure/azure.html">Azure</a><input aria-label="Toggle navigation of Azure" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6 has-children"><a class="reference internal" href="../../../platforms/microsoft/services/azure/compute/compute.html">Compute</a><input aria-label="Toggle navigation of Compute" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l7"><a class="reference internal" href="../../../platforms/microsoft/services/azure/compute/virtual_machines/virtual_machines.html">Azure Virtual Machines</a></li>
+<li class="toctree-l7 has-children"><a class="reference internal" href="../../../platforms/microsoft/services/azure/compute/containers/containers.html">Containers</a><input aria-label="Toggle navigation of Containers" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l8"><a class="reference internal" href="../../../platforms/microsoft/services/azure/compute/containers/container/container.html">Containers</a></li>
+<li class="toctree-l8"><a class="reference internal" href="../../../platforms/microsoft/services/azure/compute/containers/azure_kub_service/azure_kub_service.html">Azure Kubernetes Service (AKS) Confidential Containers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l6"><a class="reference internal" href="../../../platforms/microsoft/services/azure/networking/networking.html">Azure networking and segmentation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../platforms/microsoft/services/azure/identity/identity.html">Microsoft Entra ID</a></li>
+<li class="toctree-l6 has-children"><a class="reference internal" href="../../../platforms/microsoft/services/azure/security/security.html">Security</a><input aria-label="Toggle navigation of Security" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l7"><a class="reference internal" href="../../../platforms/microsoft/services/azure/security/defender/defender.html">Microsoft Defender for Cloud</a></li>
+<li class="toctree-l7"><a class="reference internal" href="../../../platforms/microsoft/services/azure/security/sentinel/sentinel.html">Microsoft Sentinel</a></li>
+<li class="toctree-l7"><a class="reference internal" href="../../../platforms/microsoft/services/azure/security/key_vault/key_vault.html">Azure Key Vault</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../../../platforms/microsoft/services/defender/defender.html">Defender</a><input aria-label="Toggle navigation of Defender" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../../../platforms/microsoft/services/defender/endpoint/endpoint.html">Microsoft Defender for Endpoints</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../platforms/microsoft/cve_writeups/cve_writeups.html">CVE Writeups</a><input aria-label="Toggle navigation of CVE Writeups" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../platforms/microsoft/cve_writeups/content/cve-2024-21403.html">CVE-2024-21403</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../../security-engineering.html">Security Engineering</a><input aria-label="Toggle navigation of Security Engineering" checked="" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 current has-children"><a class="reference internal" href="../systems.html">Systems</a><input aria-label="Toggle navigation of Systems" checked="" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4 has-children"><a class="reference internal" href="../internal_dev_platform/internal_dev_platform.html">Internal Development Platform</a><input aria-label="Toggle navigation of Internal Development Platform" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html">Secure Internal Developer Platform</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#what-is-this-platform">What is this platform?</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#relationship-to-other-platforms">Relationship to Other Platforms</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#platform-boundaries">Platform Boundaries</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#purpose">Purpose</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#multi-department-architecture">Multi-Department Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#central-governance-local-execution">Central Governance, Local Execution</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#templates">Templates</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#template-governance">Template Governance</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#golden-paths">Golden Paths</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#secure-systems-engineering-approach">Secure Systems Engineering Approach</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#security-objectives">Security Objectives</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#threat-modeling">Threat Modeling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#trust-boundaries">Trust Boundaries</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#zero-trust-principles">Zero Trust Principles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#security-requirements">Security Requirements</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#infrastructure-abstraction">Infrastructure Abstraction</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#one-click-platform-deployment">One-Click Platform Deployment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#configuration-as-code">Configuration as Code</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#secure-development-lifecycle">Secure Development Lifecycle</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#security-by-design-principles">Security by Design Principles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#development-strategy">Development Strategy</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#operational-model">Operational Model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#design-philosophy">Design Philosophy</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#final-architecture-concept">Final Architecture Concept</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#project-goal">Project Goal</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../iam_system/iam_system.html">IAM System</a><input aria-label="Toggle navigation of IAM System" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../iam_system/iam_architecture.html">IAM Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../iam_system/iam_architecture.html#centralized-authorization-architecture">Centralized Authorization Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../iam_system/iam_architecture.html#decentralized-federated-iam-architecture">Decentralized / Federated IAM Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../iam_system/iam_architecture.html#comparison-of-iam-architectures">Comparison of IAM Architectures</a></li>
+</ul>
+</li>
+<li class="toctree-l4 current has-children"><a class="reference internal" href="workout_app.html">Workout Mobile Application</a><input aria-label="Toggle navigation of Workout Mobile Application" checked="" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l5 current current-page"><a class="current reference internal" href="#">Workout Application</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#purpose">Purpose</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#design-principles">Design Principles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#application-scope">Application Scope</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#users">Users</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#workout-of-the-day">Workout of the Day</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#training-plans">Training Plans</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#exercise-database">Exercise Database</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#strength-training">Strength Training</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#cycling">Cycling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#running">Running</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#workout-tracking">Workout Tracking</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#progression">Progression</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#deloading">Deloading</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#custom-training-plans">Custom Training Plans</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#body-composition">Body Composition</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#statistics">Statistics</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#application-architecture">Application Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#mobile-application">Mobile Application</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#backend">Backend</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#authentication">Authentication</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#authorization">Authorization</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#data-model">Data Model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#shared-and-user-specific-data">Shared and User-Specific Data</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#storage">Storage</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#data-privacy">Data Privacy</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#environment-separation">Environment Separation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#development-environment">Development Environment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#development-data">Development Data</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#staging-environment">Staging Environment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#production-environment">Production Environment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#network-architecture">Network Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#application-data-flow">Application Data Flow</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#security-boundaries">Security Boundaries</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#application-lifecycle">Application Lifecycle</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#future-expansion">Future Expansion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#final-architecture">Final Architecture</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../provisioning-platform.html">Infrastructure Provisioning Platform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../seed-server.html">Seed and management server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../os-image-builder.html">OS Image Builder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../building-secure-system.html">Building a Secure, Production-Grade Web Application (From Idea to Production)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../file-processing.html">File Processing System</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../threat-modeling.html">Threat modelling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../risk-and-assurance.html">Risk and assurance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../glossary.html">Security glossary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture-and-trust-boundaries.html">Architecture and trust boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data-protection-and-privacy.html">Data protection and privacy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../secure-deployment-and-change-control.html">Secure deployment and change control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../supply-chain-security.html">Supply-chain security</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../logging-detection-and-incident-response.html">Logging, detection and incident response</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../programming/programming.html">Programming</a><input aria-label="Toggle navigation of Programming" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../programming/cpp/cpp.html">C++</a><input aria-label="Toggle navigation of C++" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../programming/python/python.html">Python</a><input aria-label="Toggle navigation of Python" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../programming/python/theory/theory.html">Theory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../programming/python/codesnippets/codesnippets.html">Codesnippets</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../programming/python/guides/guides.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../../programming/python/guides/web/web.html">Web</a><input aria-label="Toggle navigation of Web" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../../programming/python/guides/web/basic-fastapi-website.html">How to setup basic FastAPI website</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../projects/projects.html">Projects</a><input aria-label="Toggle navigation of Projects" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/enterprise_infrastructure.html">Enterprise infrastructure</a><input aria-label="Toggle navigation of Enterprise infrastructure" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/index/index.html">Introduction</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/core/core.html">Overview — Enterprise Architecture Concept</a><input aria-label="Toggle navigation of Overview — Enterprise Architecture Concept" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/core/implementation.html">Deployment and Go implementation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/core/governance.html">Governance, risk and operational qualification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/core/testing.html">Testing and operational qualification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/core/cell-model.html">Cell model and service contracts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/core/architecture-views.html">Architecture views and trust boundaries</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/central_platform/central_platform.html">Central Platform</a><input aria-label="Toggle navigation of Central Platform" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/central_platform/iam_platform/iam_platform.html">IAM Platform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/central_platform/provider_capabilities.html">Provider-cell capabilities</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/area_platform/area_platform.html">Area Platform</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../projects/workout_app/workout_app.html">Workout App</a><input aria-label="Toggle navigation of Workout App" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/index/index.html">Project overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/architecture/architecture.html">Application architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/engineering/engineering.html">Engineering approach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/product/product.html">Product workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/engineering/training-intelligence.html">Training intelligence boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/engineering/quality-and-limitations.html">Quality, limitations and release caveats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/engineering/lessons-and-direction.html">Engineering lessons and future direction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/verification/verification.html">Verification and release status</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/prevLanky/prevLanky.github.io/blob/main/docs/source/cybersecurity/security-engineering/systems/workout_app/overview.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/prevLanky/prevLanky.github.io/edit/main/docs/source/cybersecurity/security-engineering/systems/workout_app/overview.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="workout-application">
+<h1>Workout Application<a class="headerlink" href="#workout-application" title="Link to this heading">¶</a></h1>
+<blockquote>
+<div><p><strong>Current project status:</strong> the public project direction is now a local-first mobile application
+using React Native, Expo, TypeScript and SQLite. The project remains active development and
+the first public release is not yet qualified.</p>
+<p>The backend-oriented sections below reflect earlier architectural exploration and should not
+be read as confirmation of the current offline-first implementation. See the
+<a class="reference external" href="https://github.com/prevLanky/prevLanky.github.io/blob/main/docs/source/projects/workout_app/workout_app.md">current Workout App project documentation</a>.</p>
+</div></blockquote>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>This project is a mobile workout application designed to help users plan, perform and track their training over time.</p>
+<p>The application supports multiple forms of training, including strength training, cycling and running. It combines predefined training plans, custom workouts, workout tracking, progression, body composition tracking and statistics into a single application.</p>
+<p>The application is designed around a simple user experience with minimal unnecessary onboarding and minimal collection of personal information.</p>
+<p>The mobile application provides the primary user interface, while backend services provide authentication, persistent data storage, authorization and other functionality required by the application.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="purpose">
+<h1>Purpose<a class="headerlink" href="#purpose" title="Link to this heading">¶</a></h1>
+<p>The purpose of the application is to provide users with a structured system for training and tracking their long-term development.</p>
+<p>The application should help users:</p>
+<ul class="simple">
+<li><p>Follow structured training plans</p></li>
+<li><p>Perform individual workouts</p></li>
+<li><p>Record completed workouts</p></li>
+<li><p>Track training progression</p></li>
+<li><p>Track body composition</p></li>
+<li><p>View training statistics</p></li>
+<li><p>Create custom training plans</p></li>
+<li><p>Use predefined training plans</p></li>
+<li><p>Receive a Workout of the Day</p></li>
+<li><p>Monitor long-term progress</p></li>
+</ul>
+<p>The application should reduce the amount of manual planning required from the user while still allowing the user to control their training.</p>
+</section>
+<hr class="docutils" />
+<section id="design-principles">
+<h1>Design Principles<a class="headerlink" href="#design-principles" title="Link to this heading">¶</a></h1>
+<p>The application is designed around several principles.</p>
+<section id="simplicity">
+<h2>Simplicity<a class="headerlink" href="#simplicity" title="Link to this heading">¶</a></h2>
+<p>The application should provide useful functionality without unnecessary complexity.</p>
+<p>Users should be able to open the application and understand what they should do without completing extensive setup or questionnaires.</p>
+</section>
+<section id="minimal-data-collection">
+<h2>Minimal Data Collection<a class="headerlink" href="#minimal-data-collection" title="Link to this heading">¶</a></h2>
+<p>The application should only collect information that is necessary for its functionality.</p>
+<p>An account should not require unnecessary personal information.</p>
+</section>
+<section id="structured-training">
+<h2>Structured Training<a class="headerlink" href="#structured-training" title="Link to this heading">¶</a></h2>
+<p>Training should have a clear structure rather than being limited to individual, disconnected workouts.</p>
+<p>The application should allow users to follow training plans and progress through them over time.</p>
+</section>
+<section id="long-term-progression">
+<h2>Long-Term Progression<a class="headerlink" href="#long-term-progression" title="Link to this heading">¶</a></h2>
+<p>The application should help users understand how their training changes over time.</p>
+<p>Progression should be based on recorded training rather than requiring the user to manually calculate everything.</p>
+</section>
+<section id="user-control">
+<h2>User Control<a class="headerlink" href="#user-control" title="Link to this heading">¶</a></h2>
+<p>Automation should simplify training rather than remove user control.</p>
+<p>Users should be able to modify and customize their training when required.</p>
+</section>
+<section id="security">
+<h2>Security<a class="headerlink" href="#security" title="Link to this heading">¶</a></h2>
+<p>User-specific information must be protected from unauthorized access.</p>
+<p>The application should treat the mobile client as an untrusted environment and enforce authorization on the backend.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="application-scope">
+<h1>Application Scope<a class="headerlink" href="#application-scope" title="Link to this heading">¶</a></h1>
+<p>The application covers several areas of training.</p>
+<figure class="align-center" id="id1">
+<div class="graphviz"><object data="../../../../_images/graphviz-e0679fe1220635f42a7a925f28a1a6e8fc05db42.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph application {
+
+    rankdir=TB
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    application [
+        label=&quot;Workout Application&quot;
+    ]
+
+    strength [
+        label=&quot;Strength Training&quot;
+    ]
+
+    cycling [
+        label=&quot;Cycling&quot;
+    ]
+
+    running [
+        label=&quot;Running&quot;
+    ]
+
+    plans [
+        label=&quot;Training Plans&quot;
+    ]
+
+    tracking [
+        label=&quot;Workout Tracking&quot;
+    ]
+
+    body [
+        label=&quot;Body Composition&quot;
+    ]
+
+    statistics [
+        label=&quot;Statistics&quot;
+    ]
+
+    application -&gt; strength
+    application -&gt; cycling
+    application -&gt; running
+    application -&gt; plans
+    application -&gt; tracking
+    application -&gt; body
+    application -&gt; statistics
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Application Scope</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The different training areas share common concepts such as:</p>
+<ul class="simple">
+<li><p>Training plans</p></li>
+<li><p>Workouts</p></li>
+<li><p>Sessions</p></li>
+<li><p>Progression</p></li>
+<li><p>History</p></li>
+<li><p>Statistics</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="users">
+<h1>Users<a class="headerlink" href="#users" title="Link to this heading">¶</a></h1>
+<p>The application supports both users who do not have an account and authenticated users.</p>
+<p>Functionality that does not require persistent user data should remain available without requiring an account.</p>
+<p>An account is required when functionality depends on persistent user-specific information.</p>
+<figure class="align-center" id="id2">
+<div class="graphviz"><object data="../../../../_images/graphviz-c446ed00d100bf4bc5846bf20c0ca09dce2e6da7.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph users {
+
+    rankdir=TB
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    user [
+        label=&quot;Application User&quot;
+    ]
+
+    anonymous [
+        label=&quot;Anonymous User&quot;
+    ]
+
+    authenticated [
+        label=&quot;Authenticated User&quot;
+    ]
+
+    user -&gt; anonymous
+    user -&gt; authenticated
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">User Model</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Authenticated users can store and retrieve their personal training information across sessions and devices.</p>
+</section>
+<hr class="docutils" />
+<section id="workout-of-the-day">
+<h1>Workout of the Day<a class="headerlink" href="#workout-of-the-day" title="Link to this heading">¶</a></h1>
+<p>The Workout of the Day provides users with a predefined workout without requiring them to manually construct a workout.</p>
+<p>The purpose of the feature is to provide a clear training activity that fits into the application’s overall training model.</p>
+<p>The Workout of the Day can form part of a broader weekly training structure.</p>
+<p>The feature requires access to backend services when the workout needs to be retrieved or generated dynamically.</p>
+</section>
+<hr class="docutils" />
+<section id="training-plans">
+<h1>Training Plans<a class="headerlink" href="#training-plans" title="Link to this heading">¶</a></h1>
+<p>Training plans provide structure over a period of time.</p>
+<p>A plan can consist of multiple training periods, sessions and workouts.</p>
+<figure class="align-center" id="id3">
+<div class="graphviz"><object data="../../../../_images/graphviz-5d8e18c30177325df2f3caff9bf91280691c4ec6.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph plan {
+
+    rankdir=TB
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    plan [
+        label=&quot;Training Plan&quot;
+    ]
+
+    period [
+        label=&quot;Training Period&quot;
+    ]
+
+    sessions [
+        label=&quot;Training Sessions&quot;
+    ]
+
+    workouts [
+        label=&quot;Workouts&quot;
+    ]
+
+    activities [
+        label=&quot;Exercises / Activities&quot;
+    ]
+
+    plan -&gt; period
+    period -&gt; sessions
+    sessions -&gt; workouts
+    workouts -&gt; activities
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Training Plan Structure</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The application can provide predefined training plans as well as allow users to create custom plans.</p>
+<p>Predefined plans can cover different training objectives and activities.</p>
+<p>Examples include:</p>
+<ul class="simple">
+<li><p>General fitness</p></li>
+<li><p>Strength training</p></li>
+<li><p>Cycling</p></li>
+<li><p>Running</p></li>
+</ul>
+<p>The exact training plans can evolve independently from the underlying application architecture.</p>
+</section>
+<hr class="docutils" />
+<section id="exercise-database">
+<h1>Exercise Database<a class="headerlink" href="#exercise-database" title="Link to this heading">¶</a></h1>
+<p>The application maintains a database of exercises and other training activities.</p>
+<p>An exercise can contain information such as:</p>
+<ul class="simple">
+<li><p>Name</p></li>
+<li><p>Description</p></li>
+<li><p>Muscle groups</p></li>
+<li><p>Equipment</p></li>
+<li><p>Movement category</p></li>
+<li><p>Instructions</p></li>
+<li><p>Training characteristics</p></li>
+</ul>
+<p>The exercise database provides a consistent set of exercises that can be used throughout the application.</p>
+<p>Exercises can be referenced by predefined workouts, training plans and custom workouts.</p>
+</section>
+<hr class="docutils" />
+<section id="strength-training">
+<h1>Strength Training<a class="headerlink" href="#strength-training" title="Link to this heading">¶</a></h1>
+<p>Strength training is based around exercises, sets, repetitions and resistance.</p>
+<p>A strength workout may contain:</p>
+<ul class="simple">
+<li><p>Exercises</p></li>
+<li><p>Sets</p></li>
+<li><p>Repetitions</p></li>
+<li><p>Weight or resistance</p></li>
+<li><p>Rest periods</p></li>
+<li><p>Notes</p></li>
+</ul>
+<p>The application can use the recorded performance to determine progression in future workouts.</p>
+</section>
+<hr class="docutils" />
+<section id="cycling">
+<h1>Cycling<a class="headerlink" href="#cycling" title="Link to this heading">¶</a></h1>
+<p>Cycling is treated as an endurance training activity.</p>
+<p>Cycling workouts can contain measurements such as:</p>
+<ul class="simple">
+<li><p>Duration</p></li>
+<li><p>Distance</p></li>
+<li><p>Speed</p></li>
+<li><p>Power</p></li>
+<li><p>Heart rate</p></li>
+<li><p>Training intensity</p></li>
+</ul>
+<p>The exact measurements available depend on the information available to the application.</p>
+<p>Cycling activities can be included in training plans and recorded as completed training sessions.</p>
+</section>
+<hr class="docutils" />
+<section id="running">
+<h1>Running<a class="headerlink" href="#running" title="Link to this heading">¶</a></h1>
+<p>Running is treated as another endurance training activity.</p>
+<p>Running workouts can contain measurements such as:</p>
+<ul class="simple">
+<li><p>Duration</p></li>
+<li><p>Distance</p></li>
+<li><p>Pace</p></li>
+<li><p>Speed</p></li>
+<li><p>Heart rate</p></li>
+<li><p>Training intensity</p></li>
+</ul>
+<p>Running activities can be included in training plans and recorded as completed training sessions.</p>
+</section>
+<hr class="docutils" />
+<section id="workout-tracking">
+<h1>Workout Tracking<a class="headerlink" href="#workout-tracking" title="Link to this heading">¶</a></h1>
+<p>Users can record completed workouts and training sessions.</p>
+<p>The information recorded depends on the type of activity.</p>
+<figure class="align-center" id="id4">
+<div class="graphviz"><object data="../../../../_images/graphviz-6c5238b2272164e106d4ce0fa8330c1cf5af50b6.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph tracking {
+
+    rankdir=LR
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    user [
+        label=&quot;User&quot;
+    ]
+
+    workout [
+        label=&quot;Workout&quot;
+    ]
+
+    session [
+        label=&quot;Completed Session&quot;
+    ]
+
+    history [
+        label=&quot;Training History&quot;
+    ]
+
+    statistics [
+        label=&quot;Statistics&quot;
+    ]
+
+    user -&gt; workout
+    workout -&gt; session
+    session -&gt; history
+    history -&gt; statistics
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Workout Tracking</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Workout history provides the foundation for progression and statistics.</p>
+</section>
+<hr class="docutils" />
+<section id="progression">
+<h1>Progression<a class="headerlink" href="#progression" title="Link to this heading">¶</a></h1>
+<p>Progression allows training to change as the user becomes more capable.</p>
+<p>Depending on the type of training, progression can include:</p>
+<ul class="simple">
+<li><p>Increasing resistance</p></li>
+<li><p>Increasing repetitions</p></li>
+<li><p>Increasing duration</p></li>
+<li><p>Increasing distance</p></li>
+<li><p>Increasing training volume</p></li>
+<li><p>Increasing intensity</p></li>
+<li><p>Changing training targets</p></li>
+</ul>
+<p>The progression system should reduce the amount of manual calculation required from the user.</p>
+<p>Users should still be able to adjust their training when necessary.</p>
+</section>
+<hr class="docutils" />
+<section id="deloading">
+<h1>Deloading<a class="headerlink" href="#deloading" title="Link to this heading">¶</a></h1>
+<p>Training plans can include periods where training stress is deliberately reduced.</p>
+<p>A deload can reduce:</p>
+<ul class="simple">
+<li><p>Training volume</p></li>
+<li><p>Training intensity</p></li>
+<li><p>Resistance</p></li>
+<li><p>Duration</p></li>
+</ul>
+<p>The purpose is to provide periods of reduced training stress before normal progression resumes.</p>
+<figure class="align-center" id="id5">
+<div class="graphviz"><object data="../../../../_images/graphviz-a234be2a3122f01954e8f1b78ebf3e1020d4e6c9.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph progression {
+
+    rankdir=LR
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    training [
+        label=&quot;Training&quot;
+    ]
+
+    progression1 [
+        label=&quot;Progression&quot;
+    ]
+
+    progression2 [
+        label=&quot;Progression&quot;
+    ]
+
+    deload [
+        label=&quot;Deload&quot;
+    ]
+
+    progression3 [
+        label=&quot;Progression&quot;
+    ]
+
+    training -&gt; progression1
+    progression1 -&gt; progression2
+    progression2 -&gt; deload
+    deload -&gt; progression3
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Training Progression</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<hr class="docutils" />
+<section id="custom-training-plans">
+<h1>Custom Training Plans<a class="headerlink" href="#custom-training-plans" title="Link to this heading">¶</a></h1>
+<p>Users can create training plans based on their own requirements.</p>
+<p>A custom plan can use the same exercises and activities available to predefined plans.</p>
+<p>Users can determine aspects such as:</p>
+<ul class="simple">
+<li><p>Training days</p></li>
+<li><p>Exercises</p></li>
+<li><p>Workouts</p></li>
+<li><p>Sets</p></li>
+<li><p>Repetitions</p></li>
+<li><p>Training targets</p></li>
+<li><p>Progression</p></li>
+</ul>
+<p>Custom plans allow the application to support users who do not want to follow a predefined training program.</p>
+</section>
+<hr class="docutils" />
+<section id="body-composition">
+<h1>Body Composition<a class="headerlink" href="#body-composition" title="Link to this heading">¶</a></h1>
+<p>The application allows users to record body measurements over time.</p>
+<p>Measurements can include:</p>
+<ul class="simple">
+<li><p>Body weight</p></li>
+<li><p>Waist</p></li>
+<li><p>Stomach</p></li>
+<li><p>Chest</p></li>
+<li><p>Shoulders</p></li>
+<li><p>Arms</p></li>
+<li><p>Forearms</p></li>
+<li><p>Legs</p></li>
+<li><p>Calves</p></li>
+</ul>
+<p>Measurements are stored historically so users can observe changes over time.</p>
+<p>Body composition tracking is separate from workout performance but can be viewed alongside training history.</p>
+</section>
+<hr class="docutils" />
+<section id="statistics">
+<h1>Statistics<a class="headerlink" href="#statistics" title="Link to this heading">¶</a></h1>
+<p>The application provides statistics based on historical training and measurement data.</p>
+<p>Statistics can include:</p>
+<ul class="simple">
+<li><p>Training frequency</p></li>
+<li><p>Training volume</p></li>
+<li><p>Exercise progression</p></li>
+<li><p>Personal records</p></li>
+<li><p>Running performance</p></li>
+<li><p>Cycling performance</p></li>
+<li><p>Body weight trends</p></li>
+<li><p>Measurement trends</p></li>
+<li><p>Training consistency</p></li>
+</ul>
+<p>Statistics should be derived from recorded information where possible rather than requiring users to manually calculate their progress.</p>
+</section>
+<hr class="docutils" />
+<section id="application-architecture">
+<h1>Application Architecture<a class="headerlink" href="#application-architecture" title="Link to this heading">¶</a></h1>
+<p>The application consists of a mobile client, backend services and persistent application data.</p>
+<figure class="align-center" id="id6">
+<div class="graphviz"><object data="../../../../_images/graphviz-61cdf6a137be97a6c24b4da7a872cf92187c239f.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph architecture {
+
+    rankdir=TB
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    mobile [
+        label=&quot;Mobile Application\n\nUser Interface\nApplication Logic\nWorkout Interaction&quot;
+    ]
+
+    backend [
+        label=&quot;Backend Services\n\nAuthentication\nApplication Services\nAuthorization&quot;
+    ]
+
+    data [
+        label=&quot;Application Data\n\nUsers\nExercises\nWorkouts\nPlans\nMeasurements\nStatistics&quot;
+    ]
+
+    mobile -&gt; backend
+    backend -&gt; data
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">High-Level Application Architecture</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The mobile application provides the primary user interface.</p>
+<p>Backend services provide functionality that requires persistent storage, authentication, authorization or server-side processing.</p>
+</section>
+<hr class="docutils" />
+<section id="mobile-application">
+<h1>Mobile Application<a class="headerlink" href="#mobile-application" title="Link to this heading">¶</a></h1>
+<p>The mobile application is the primary interface through which users interact with the system.</p>
+<p>The mobile application is responsible for functionality such as:</p>
+<ul class="simple">
+<li><p>Navigation</p></li>
+<li><p>User interface</p></li>
+<li><p>Workout interaction</p></li>
+<li><p>Workout logging</p></li>
+<li><p>Training plan presentation</p></li>
+<li><p>Progression information</p></li>
+<li><p>Statistics</p></li>
+<li><p>Body composition tracking</p></li>
+<li><p>Local application state</p></li>
+</ul>
+<p>The application communicates with backend services when persistent data or backend functionality is required.</p>
+<p>The mobile application should not contain privileged backend credentials.</p>
+</section>
+<hr class="docutils" />
+<section id="backend">
+<h1>Backend<a class="headerlink" href="#backend" title="Link to this heading">¶</a></h1>
+<p>The backend provides services required by the mobile application.</p>
+<p>These services include:</p>
+<ul class="simple">
+<li><p>Authentication</p></li>
+<li><p>Persistent data storage</p></li>
+<li><p>Application data access</p></li>
+<li><p>Authorization</p></li>
+<li><p>Backend application logic</p></li>
+<li><p>File storage</p></li>
+</ul>
+<p>The backend is responsible for protecting persistent user data and enforcing authorization.</p>
+</section>
+<hr class="docutils" />
+<section id="authentication">
+<h1>Authentication<a class="headerlink" href="#authentication" title="Link to this heading">¶</a></h1>
+<p>Authentication establishes the identity of an authenticated user.</p>
+<p>The application uses authentication for functionality that requires persistent user-specific information.</p>
+<p>The authentication system should be separated from authorization.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Authentication
+      |
+      v
+Who is the user?
+      |
+      v
+Authorization
+      |
+      v
+What is the user allowed to access?
+</pre></div>
+</div>
+<p>A user’s identity should be associated with their application data.</p>
+</section>
+<hr class="docutils" />
+<section id="authorization">
+<h1>Authorization<a class="headerlink" href="#authorization" title="Link to this heading">¶</a></h1>
+<p>Authorization determines which resources a user is allowed to access.</p>
+<p>The mobile application should not be considered a trusted environment.</p>
+<p>A user should only be able to access data for which they have permission.</p>
+<figure class="align-center" id="id7">
+<div class="graphviz"><object data="../../../../_images/graphviz-8d3a98841dd62da6fd165fc0ccd75ceaa7fc0e52.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph authorization {
+
+    rankdir=LR
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    user [
+        label=&quot;User&quot;
+    ]
+
+    application [
+        label=&quot;Mobile Application&quot;
+    ]
+
+    backend [
+        label=&quot;Backend&quot;
+    ]
+
+    authorization [
+        label=&quot;Authorization&quot;
+    ]
+
+    data [
+        label=&quot;Protected Data&quot;
+    ]
+
+    user -&gt; application
+    application -&gt; backend
+    backend -&gt; authorization
+    authorization -&gt; data
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Authorization Model</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Authorization must be enforced by backend services rather than relying solely on the mobile application.</p>
+</section>
+<hr class="docutils" />
+<section id="data-model">
+<h1>Data Model<a class="headerlink" href="#data-model" title="Link to this heading">¶</a></h1>
+<p>The application’s data is organized around several primary concepts.</p>
+<figure class="align-center" id="id8">
+<div class="graphviz"><object data="../../../../_images/graphviz-51646f2e7efa15f9ace37761ec82c41a46564b6e.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph data {
+
+    rankdir=LR
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    user [
+        label=&quot;User&quot;
+    ]
+
+    profile [
+        label=&quot;Profile&quot;
+    ]
+
+    plan [
+        label=&quot;Training Plan&quot;
+    ]
+
+    workout [
+        label=&quot;Workout&quot;
+    ]
+
+    exercise [
+        label=&quot;Exercise&quot;
+    ]
+
+    session [
+        label=&quot;Workout Session&quot;
+    ]
+
+    measurement [
+        label=&quot;Body Measurement&quot;
+    ]
+
+    statistics [
+        label=&quot;Statistics&quot;
+    ]
+
+    user -&gt; profile
+    user -&gt; plan
+    plan -&gt; workout
+    workout -&gt; exercise
+    user -&gt; session
+    session -&gt; workout
+    user -&gt; measurement
+    user -&gt; statistics
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">High-Level Data Model</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The exact implementation of the data model can evolve as the application develops.</p>
+<p>The conceptual model is centered around users, training plans, workouts, recorded sessions and historical progress.</p>
+</section>
+<hr class="docutils" />
+<section id="shared-and-user-specific-data">
+<h1>Shared and User-Specific Data<a class="headerlink" href="#shared-and-user-specific-data" title="Link to this heading">¶</a></h1>
+<p>The application contains both shared application data and user-specific data.</p>
+<p>Shared application data can include:</p>
+<ul class="simple">
+<li><p>Exercises</p></li>
+<li><p>Exercise descriptions</p></li>
+<li><p>Training plan definitions</p></li>
+<li><p>Workout definitions</p></li>
+</ul>
+<p>User-specific data can include:</p>
+<ul class="simple">
+<li><p>Profile information</p></li>
+<li><p>Workout history</p></li>
+<li><p>Completed sessions</p></li>
+<li><p>Custom training plans</p></li>
+<li><p>Body measurements</p></li>
+<li><p>Statistics</p></li>
+<li><p>Preferences</p></li>
+</ul>
+<figure class="align-center" id="id9">
+<div class="graphviz"><object data="../../../../_images/graphviz-530ffec5f59913ba0832ece5579866354b1eed48.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph data {
+
+    rankdir=TB
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    application [
+        label=&quot;Application&quot;
+    ]
+
+    shared [
+        label=&quot;Shared Data\n\nExercises\nTraining Plans\nWorkout Definitions&quot;
+    ]
+
+    user [
+        label=&quot;User Data\n\nWorkout History\nMeasurements\nPreferences\nCompleted Workouts&quot;
+    ]
+
+    application -&gt; shared
+    application -&gt; user
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Shared and User-Specific Data</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>User-specific data must remain isolated between users.</p>
+</section>
+<hr class="docutils" />
+<section id="storage">
+<h1>Storage<a class="headerlink" href="#storage" title="Link to this heading">¶</a></h1>
+<p>Structured application information is stored as application data.</p>
+<p>Files and other objects that do not belong in the structured data model can be stored separately.</p>
+<p>Examples include:</p>
+<ul class="simple">
+<li><p>Exercise images</p></li>
+<li><p>Profile images</p></li>
+<li><p>Other application assets</p></li>
+<li><p>User-uploaded files</p></li>
+</ul>
+<p>Access to user-specific files must follow the same authorization principles as other user data.</p>
+</section>
+<hr class="docutils" />
+<section id="data-privacy">
+<h1>Data Privacy<a class="headerlink" href="#data-privacy" title="Link to this heading">¶</a></h1>
+<p>The application follows a data minimization approach.</p>
+<p>Only information required for application functionality should be collected.</p>
+<p>The application should avoid requiring unnecessary:</p>
+<ul class="simple">
+<li><p>Personal information</p></li>
+<li><p>Profile information</p></li>
+<li><p>Questionnaires</p></li>
+<li><p>Onboarding information</p></li>
+</ul>
+<p>User-generated training information should be treated as private application data.</p>
+</section>
+<hr class="docutils" />
+<section id="environment-separation">
+<h1>Environment Separation<a class="headerlink" href="#environment-separation" title="Link to this heading">¶</a></h1>
+<p>The application uses separate environments for development, staging and production.</p>
+<p>Development uses a local environment and synthetic data.</p>
+<p>Staging is used for testing and verification.</p>
+<p>Production contains real user data.</p>
+<figure class="align-center" id="id10">
+<div class="graphviz"><object data="../../../../_images/graphviz-407b9b5aaf3dea7a5c05c879a98cca96d21e6e5a.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph environments {
+
+    rankdir=LR
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    development [
+        label=&quot;Development\n\nLocal Environment\nSynthetic Data&quot;
+    ]
+
+    staging [
+        label=&quot;Staging\n\nTest Environment\nSynthetic Data&quot;
+    ]
+
+    production [
+        label=&quot;Production\n\nLive Environment\nReal User Data&quot;
+    ]
+
+    development -&gt; staging
+    staging -&gt; production
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Environment Separation</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The environments are logically separated.</p>
+<p>Production data must not be used as development or test data.</p>
+</section>
+<hr class="docutils" />
+<section id="development-environment">
+<h1>Development Environment<a class="headerlink" href="#development-environment" title="Link to this heading">¶</a></h1>
+<p>The development environment allows the application to be developed without requiring access to production data.</p>
+<p>The local environment contains a local representation of the backend and database.</p>
+<figure class="align-center" id="id11">
+<div class="graphviz"><object data="../../../../_images/graphviz-6428201fa91f06d3f38b66b938ab7de5388e3993.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph development {
+
+    rankdir=TB
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    mobile [
+        label=&quot;Mobile Application&quot;
+    ]
+
+    backend [
+        label=&quot;Local Backend&quot;
+    ]
+
+    database [
+        label=&quot;Local Data\nSynthetic Data&quot;
+    ]
+
+    mobile -&gt; backend
+    backend -&gt; database
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Development Environment</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Development data can be recreated from controlled seed data.</p>
+<p>This allows multiple developers to work with consistent data without sharing real user information.</p>
+</section>
+<hr class="docutils" />
+<section id="development-data">
+<h1>Development Data<a class="headerlink" href="#development-data" title="Link to this heading">¶</a></h1>
+<p>Development data is synthetic data created specifically for development and testing.</p>
+<p>Examples include:</p>
+<ul class="simple">
+<li><p>Test User</p></li>
+<li><p>Test Workout</p></li>
+<li><p>Test Training Plan</p></li>
+<li><p>Test Exercise</p></li>
+<li><p>Test Measurement</p></li>
+<li><p>Test Workout History</p></li>
+</ul>
+<p>The development dataset can contain different scenarios required for testing application behavior.</p>
+<p>For example:</p>
+<ul class="simple">
+<li><p>A new user without training history</p></li>
+<li><p>A user with completed workouts</p></li>
+<li><p>A user with a long training history</p></li>
+<li><p>A user with multiple training plans</p></li>
+<li><p>A user with body measurements</p></li>
+<li><p>Edge cases and invalid data</p></li>
+</ul>
+<p>Development data should be reproducible so that a new development environment can be created consistently.</p>
+</section>
+<hr class="docutils" />
+<section id="staging-environment">
+<h1>Staging Environment<a class="headerlink" href="#staging-environment" title="Link to this heading">¶</a></h1>
+<p>The staging environment represents the application in a controlled environment before production.</p>
+<p>It is used to verify:</p>
+<ul class="simple">
+<li><p>Application functionality</p></li>
+<li><p>Backend behavior</p></li>
+<li><p>Data handling</p></li>
+<li><p>Authentication</p></li>
+<li><p>Authorization</p></li>
+<li><p>Integration between application components</p></li>
+</ul>
+<p>Staging uses synthetic test data.</p>
+<p>Staging must remain separate from production.</p>
+</section>
+<hr class="docutils" />
+<section id="production-environment">
+<h1>Production Environment<a class="headerlink" href="#production-environment" title="Link to this heading">¶</a></h1>
+<p>The production environment is the live application environment.</p>
+<p>It contains real users and real application data.</p>
+<p>Production data can include:</p>
+<ul class="simple">
+<li><p>User accounts</p></li>
+<li><p>Workout history</p></li>
+<li><p>Training plans</p></li>
+<li><p>Completed sessions</p></li>
+<li><p>Body measurements</p></li>
+<li><p>Statistics</p></li>
+<li><p>User preferences</p></li>
+</ul>
+<p>Production therefore requires stronger access controls than development and staging.</p>
+</section>
+<hr class="docutils" />
+<section id="network-architecture">
+<h1>Network Architecture<a class="headerlink" href="#network-architecture" title="Link to this heading">¶</a></h1>
+<p>The mobile application communicates with backend services over a network connection.</p>
+<figure class="align-center" id="id12">
+<div class="graphviz"><object data="../../../../_images/graphviz-76deb348e1a04b3ac565295e4d84a105a5126526.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph network {
+
+    rankdir=LR
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    mobile [
+        label=&quot;Mobile Device\n\nWorkout Application&quot;
+    ]
+
+    network [
+        label=&quot;Network&quot;
+    ]
+
+    backend [
+        label=&quot;Backend Services&quot;
+    ]
+
+    data [
+        label=&quot;Application Data&quot;
+    ]
+
+    mobile -&gt; network
+    network -&gt; backend
+    backend -&gt; data
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Mobile Application Network Architecture</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Communication between the mobile application and backend services should use secure transport.</p>
+<p>The mobile application does not require a traditional web server architecture.</p>
+<p>The underlying infrastructure required to operate managed backend services is provided by the backend platform.</p>
+</section>
+<hr class="docutils" />
+<section id="application-data-flow">
+<h1>Application Data Flow<a class="headerlink" href="#application-data-flow" title="Link to this heading">¶</a></h1>
+<p>A typical workout operation follows a flow similar to:</p>
+<figure class="align-center" id="id13">
+<div class="graphviz"><object data="../../../../_images/graphviz-930f9a013307a441bc477d780190404295c4fbf5.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph dataflow {
+
+    rankdir=LR
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    user [
+        label=&quot;User&quot;
+    ]
+
+    mobile [
+        label=&quot;Mobile Application&quot;
+    ]
+
+    authentication [
+        label=&quot;Authentication&quot;
+    ]
+
+    backend [
+        label=&quot;Backend Services&quot;
+    ]
+
+    authorization [
+        label=&quot;Authorization&quot;
+    ]
+
+    data [
+        label=&quot;Workout Data&quot;
+    ]
+
+    user -&gt; mobile [
+        label=&quot;Record workout&quot;
+    ]
+
+    mobile -&gt; authentication [
+        label=&quot;User session&quot;
+    ]
+
+    mobile -&gt; backend [
+        label=&quot;Request&quot;
+    ]
+
+    backend -&gt; authorization [
+        label=&quot;Verify access&quot;
+    ]
+
+    authorization -&gt; data [
+        label=&quot;Authorized access&quot;
+    ]
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Workout Data Flow</span><a class="headerlink" href="#id13" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The backend remains responsible for determining whether the requested operation is permitted.</p>
+</section>
+<hr class="docutils" />
+<section id="security-boundaries">
+<h1>Security Boundaries<a class="headerlink" href="#security-boundaries" title="Link to this heading">¶</a></h1>
+<p>The application contains several security boundaries.</p>
+<p>The mobile device is controlled by the user and must therefore be treated as an untrusted environment.</p>
+<p>The backend is responsible for enforcing access to protected data.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>User
+ |
+ v
+Mobile Application
+ |
+ v
+Backend
+ |
+ v
+Authorization
+ |
+ v
+Protected Data
+</pre></div>
+</div>
+<p>The application should not rely on client-side controls as the only protection for sensitive operations.</p>
+</section>
+<hr class="docutils" />
+<section id="application-lifecycle">
+<h1>Application Lifecycle<a class="headerlink" href="#application-lifecycle" title="Link to this heading">¶</a></h1>
+<p>The application is designed to evolve continuously as new functionality is introduced and existing functionality is improved.</p>
+<p>The general lifecycle consists of:</p>
+<figure class="align-center" id="id14">
+<div class="graphviz"><object data="../../../../_images/graphviz-93a11e85cbd5fb46abc9dd7fcb382c40a87cfeba.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph lifecycle {
+
+    rankdir=LR
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    requirements [
+        label=&quot;Requirements&quot;
+    ]
+
+    design [
+        label=&quot;Design&quot;
+    ]
+
+    implementation [
+        label=&quot;Implementation&quot;
+    ]
+
+    verification [
+        label=&quot;Verification&quot;
+    ]
+
+    release [
+        label=&quot;Release&quot;
+    ]
+
+    operation [
+        label=&quot;Operation&quot;
+    ]
+
+    improvement [
+        label=&quot;Improvement&quot;
+    ]
+
+    requirements -&gt; design
+    design -&gt; implementation
+    implementation -&gt; verification
+    verification -&gt; release
+    release -&gt; operation
+    operation -&gt; improvement
+    improvement -&gt; requirements
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Application Lifecycle</span><a class="headerlink" href="#id14" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>Changes to application functionality should consider both functional requirements and the security of user data.</p>
+</section>
+<hr class="docutils" />
+<section id="future-expansion">
+<h1>Future Expansion<a class="headerlink" href="#future-expansion" title="Link to this heading">¶</a></h1>
+<p>The architecture is intended to allow additional functionality to be introduced without fundamentally changing the application.</p>
+<p>Potential future capabilities may include:</p>
+<ul class="simple">
+<li><p>Additional training types</p></li>
+<li><p>Additional exercise categories</p></li>
+<li><p>More advanced progression models</p></li>
+<li><p>Additional statistics</p></li>
+<li><p>Training recommendations</p></li>
+<li><p>Additional user customization</p></li>
+<li><p>Integration with external fitness data</p></li>
+<li><p>Additional application services</p></li>
+</ul>
+<p>New functionality should follow the existing principles of simplicity, data minimization, user control and secure handling of user data.</p>
+</section>
+<hr class="docutils" />
+<section id="final-architecture">
+<h1>Final Architecture<a class="headerlink" href="#final-architecture" title="Link to this heading">¶</a></h1>
+<p>The overall application can be represented as:</p>
+<figure class="align-center" id="id15">
+<div class="graphviz"><object data="../../../../_images/graphviz-618bcaa1aca7024c7d1d826884bb824d1b960219.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph architecture {
+
+    rankdir=TB
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    mobile [
+        label=&quot;Mobile Application\n\nTraining\nWorkouts\nPlans\nTracking\nStatistics&quot;
+    ]
+
+    backend [
+        label=&quot;Backend Services\n\nAuthentication\nApplication Services\nAuthorization&quot;
+    ]
+
+    data [
+        label=&quot;Application Data\n\nUsers\nExercises\nWorkouts\nPlans\nMeasurements\nStatistics&quot;
+    ]
+
+    storage [
+        label=&quot;File Storage\n\nApplication Assets\nUser Files&quot;
+    ]
+
+    mobile -&gt; backend
+    backend -&gt; data
+    backend -&gt; storage
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Workout Application Architecture</span><a class="headerlink" href="#id15" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The application provides a single mobile interface for structured training, workout tracking and long-term progression.</p>
+<p>The architecture separates the mobile application from backend services and persistent data while maintaining a simple user experience.</p>
+<p>The system is designed to support multiple types of training, protect user-specific information and allow the application to evolve as new training functionality is introduced.</p>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../provisioning-platform.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Infrastructure Provisioning Platform</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="workout_app.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Workout Mobile Application</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, prevLanky
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Workout Application</a><ul>
+<li><a class="reference internal" href="#overview">Overview</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#purpose">Purpose</a></li>
+<li><a class="reference internal" href="#design-principles">Design Principles</a><ul>
+<li><a class="reference internal" href="#simplicity">Simplicity</a></li>
+<li><a class="reference internal" href="#minimal-data-collection">Minimal Data Collection</a></li>
+<li><a class="reference internal" href="#structured-training">Structured Training</a></li>
+<li><a class="reference internal" href="#long-term-progression">Long-Term Progression</a></li>
+<li><a class="reference internal" href="#user-control">User Control</a></li>
+<li><a class="reference internal" href="#security">Security</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#application-scope">Application Scope</a></li>
+<li><a class="reference internal" href="#users">Users</a></li>
+<li><a class="reference internal" href="#workout-of-the-day">Workout of the Day</a></li>
+<li><a class="reference internal" href="#training-plans">Training Plans</a></li>
+<li><a class="reference internal" href="#exercise-database">Exercise Database</a></li>
+<li><a class="reference internal" href="#strength-training">Strength Training</a></li>
+<li><a class="reference internal" href="#cycling">Cycling</a></li>
+<li><a class="reference internal" href="#running">Running</a></li>
+<li><a class="reference internal" href="#workout-tracking">Workout Tracking</a></li>
+<li><a class="reference internal" href="#progression">Progression</a></li>
+<li><a class="reference internal" href="#deloading">Deloading</a></li>
+<li><a class="reference internal" href="#custom-training-plans">Custom Training Plans</a></li>
+<li><a class="reference internal" href="#body-composition">Body Composition</a></li>
+<li><a class="reference internal" href="#statistics">Statistics</a></li>
+<li><a class="reference internal" href="#application-architecture">Application Architecture</a></li>
+<li><a class="reference internal" href="#mobile-application">Mobile Application</a></li>
+<li><a class="reference internal" href="#backend">Backend</a></li>
+<li><a class="reference internal" href="#authentication">Authentication</a></li>
+<li><a class="reference internal" href="#authorization">Authorization</a></li>
+<li><a class="reference internal" href="#data-model">Data Model</a></li>
+<li><a class="reference internal" href="#shared-and-user-specific-data">Shared and User-Specific Data</a></li>
+<li><a class="reference internal" href="#storage">Storage</a></li>
+<li><a class="reference internal" href="#data-privacy">Data Privacy</a></li>
+<li><a class="reference internal" href="#environment-separation">Environment Separation</a></li>
+<li><a class="reference internal" href="#development-environment">Development Environment</a></li>
+<li><a class="reference internal" href="#development-data">Development Data</a></li>
+<li><a class="reference internal" href="#staging-environment">Staging Environment</a></li>
+<li><a class="reference internal" href="#production-environment">Production Environment</a></li>
+<li><a class="reference internal" href="#network-architecture">Network Architecture</a></li>
+<li><a class="reference internal" href="#application-data-flow">Application Data Flow</a></li>
+<li><a class="reference internal" href="#security-boundaries">Security Boundaries</a></li>
+<li><a class="reference internal" href="#application-lifecycle">Application Lifecycle</a></li>
+<li><a class="reference internal" href="#future-expansion">Future Expansion</a></li>
+<li><a class="reference internal" href="#final-architecture">Final Architecture</a></li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../../_static/documentation_options.js?v=8a448e45"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../_static/theme-default.js?v=826ae36a"></script>
+    </body>
+</html>

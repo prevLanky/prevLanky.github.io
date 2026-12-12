@@ -1,0 +1,1270 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../../genindex.html"><link rel="search" title="Search" href="../../../../search.html"><link rel="next" title="Workout Mobile Application" href="../workout_app/workout_app.html"><link rel="prev" title="IAM System" href="iam_system.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>IAM Architecture - mygithubpages documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=358c5233" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #0f766e;
+  --color-brand-content: #0f766e;
+  --color-foreground-primary: #0f172a;
+  --color-foreground-secondary: #475569;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-background-hover: #eef5f4;
+  --color-border-primary: #dbe4e1;
+  --color-border-secondary: #e8efec;
+  --color-api-background: #f1f5f9;
+  --color-api-name: #0f766e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #5eead4;
+  --color-foreground-primary: #e2e8f0;
+  --color-foreground-secondary: #94a3b8;
+  --color-background-primary: #0b1120;
+  --color-background-secondary: #111827;
+  --color-background-hover: #172033;
+  --color-border-primary: #263449;
+  --color-border-secondary: #1e293b;
+  --color-api-background: #111827;
+  --color-api-name: #5eead4;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #5eead4;
+  --color-foreground-primary: #e2e8f0;
+  --color-foreground-secondary: #94a3b8;
+  --color-background-primary: #0b1120;
+  --color-background-secondary: #111827;
+  --color-background-hover: #172033;
+  --color-border-primary: #263449;
+  --color-border-secondary: #1e293b;
+  --color-api-background: #111827;
+  --color-api-name: #5eead4;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../../index.html"><div class="brand">mygithubpages  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../../index.html">
+  
+  <span class="sidebar-brand-text">mygithubpages  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../../cybersecurity.html">Cybersecurity</a><input aria-label="Toggle navigation of Cybersecurity" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/platforms.html">Platforms</a><input aria-label="Toggle navigation of Platforms" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../platforms/microsoft/microsoft.html">Microsoft</a><input aria-label="Toggle navigation of Microsoft" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../platforms/microsoft/services/services.html">Microsoft services</a><input aria-label="Toggle navigation of Microsoft services" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../../../platforms/microsoft/services/azure/azure.html">Azure</a><input aria-label="Toggle navigation of Azure" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6 has-children"><a class="reference internal" href="../../../platforms/microsoft/services/azure/compute/compute.html">Compute</a><input aria-label="Toggle navigation of Compute" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l7"><a class="reference internal" href="../../../platforms/microsoft/services/azure/compute/virtual_machines/virtual_machines.html">Azure Virtual Machines</a></li>
+<li class="toctree-l7 has-children"><a class="reference internal" href="../../../platforms/microsoft/services/azure/compute/containers/containers.html">Containers</a><input aria-label="Toggle navigation of Containers" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l8"><a class="reference internal" href="../../../platforms/microsoft/services/azure/compute/containers/container/container.html">Containers</a></li>
+<li class="toctree-l8"><a class="reference internal" href="../../../platforms/microsoft/services/azure/compute/containers/azure_kub_service/azure_kub_service.html">Azure Kubernetes Service (AKS) Confidential Containers</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l6"><a class="reference internal" href="../../../platforms/microsoft/services/azure/networking/networking.html">Azure networking and segmentation</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../platforms/microsoft/services/azure/identity/identity.html">Microsoft Entra ID</a></li>
+<li class="toctree-l6 has-children"><a class="reference internal" href="../../../platforms/microsoft/services/azure/security/security.html">Security</a><input aria-label="Toggle navigation of Security" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l7"><a class="reference internal" href="../../../platforms/microsoft/services/azure/security/defender/defender.html">Microsoft Defender for Cloud</a></li>
+<li class="toctree-l7"><a class="reference internal" href="../../../platforms/microsoft/services/azure/security/sentinel/sentinel.html">Microsoft Sentinel</a></li>
+<li class="toctree-l7"><a class="reference internal" href="../../../platforms/microsoft/services/azure/security/key_vault/key_vault.html">Azure Key Vault</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../../../platforms/microsoft/services/defender/defender.html">Defender</a><input aria-label="Toggle navigation of Defender" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../../../platforms/microsoft/services/defender/endpoint/endpoint.html">Microsoft Defender for Endpoints</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../platforms/microsoft/cve_writeups/cve_writeups.html">CVE Writeups</a><input aria-label="Toggle navigation of CVE Writeups" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../platforms/microsoft/cve_writeups/content/cve-2024-21403.html">CVE-2024-21403</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../../security-engineering.html">Security Engineering</a><input aria-label="Toggle navigation of Security Engineering" checked="" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 current has-children"><a class="reference internal" href="../systems.html">Systems</a><input aria-label="Toggle navigation of Systems" checked="" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4 has-children"><a class="reference internal" href="../internal_dev_platform/internal_dev_platform.html">Internal Development Platform</a><input aria-label="Toggle navigation of Internal Development Platform" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html">Secure Internal Developer Platform</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#what-is-this-platform">What is this platform?</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#relationship-to-other-platforms">Relationship to Other Platforms</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#platform-boundaries">Platform Boundaries</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#purpose">Purpose</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#multi-department-architecture">Multi-Department Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#central-governance-local-execution">Central Governance, Local Execution</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#templates">Templates</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#template-governance">Template Governance</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#golden-paths">Golden Paths</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#secure-systems-engineering-approach">Secure Systems Engineering Approach</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#security-objectives">Security Objectives</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#threat-modeling">Threat Modeling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#trust-boundaries">Trust Boundaries</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#zero-trust-principles">Zero Trust Principles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#security-requirements">Security Requirements</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#infrastructure-abstraction">Infrastructure Abstraction</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#one-click-platform-deployment">One-Click Platform Deployment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#configuration-as-code">Configuration as Code</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#secure-development-lifecycle">Secure Development Lifecycle</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#security-by-design-principles">Security by Design Principles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#development-strategy">Development Strategy</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#operational-model">Operational Model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#design-philosophy">Design Philosophy</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#final-architecture-concept">Final Architecture Concept</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../internal_dev_platform/overview.html#project-goal">Project Goal</a></li>
+</ul>
+</li>
+<li class="toctree-l4 current has-children"><a class="reference internal" href="iam_system.html">IAM System</a><input aria-label="Toggle navigation of IAM System" checked="" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l5 current current-page"><a class="current reference internal" href="#">IAM Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#centralized-authorization-architecture">Centralized Authorization Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#decentralized-federated-iam-architecture">Decentralized / Federated IAM Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="#comparison-of-iam-architectures">Comparison of IAM Architectures</a></li>
+</ul>
+</li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../workout_app/workout_app.html">Workout Mobile Application</a><input aria-label="Toggle navigation of Workout Mobile Application" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html">Workout Application</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#purpose">Purpose</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#design-principles">Design Principles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#application-scope">Application Scope</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#users">Users</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#workout-of-the-day">Workout of the Day</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#training-plans">Training Plans</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#exercise-database">Exercise Database</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#strength-training">Strength Training</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#cycling">Cycling</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#running">Running</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#workout-tracking">Workout Tracking</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#progression">Progression</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#deloading">Deloading</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#custom-training-plans">Custom Training Plans</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#body-composition">Body Composition</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#statistics">Statistics</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#application-architecture">Application Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#mobile-application">Mobile Application</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#backend">Backend</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#authentication">Authentication</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#authorization">Authorization</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#data-model">Data Model</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#shared-and-user-specific-data">Shared and User-Specific Data</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#storage">Storage</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#data-privacy">Data Privacy</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#environment-separation">Environment Separation</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#development-environment">Development Environment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#development-data">Development Data</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#staging-environment">Staging Environment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#production-environment">Production Environment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#network-architecture">Network Architecture</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#application-data-flow">Application Data Flow</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#security-boundaries">Security Boundaries</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#application-lifecycle">Application Lifecycle</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#future-expansion">Future Expansion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../workout_app/overview.html#final-architecture">Final Architecture</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../provisioning-platform.html">Infrastructure Provisioning Platform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../seed-server.html">Seed and management server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../os-image-builder.html">OS Image Builder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../building-secure-system.html">Building a Secure, Production-Grade Web Application (From Idea to Production)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../file-processing.html">File Processing System</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../threat-modeling.html">Threat modelling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../risk-and-assurance.html">Risk and assurance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../glossary.html">Security glossary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../architecture-and-trust-boundaries.html">Architecture and trust boundaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../data-protection-and-privacy.html">Data protection and privacy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../secure-deployment-and-change-control.html">Secure deployment and change control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../supply-chain-security.html">Supply-chain security</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../logging-detection-and-incident-response.html">Logging, detection and incident response</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../programming/programming.html">Programming</a><input aria-label="Toggle navigation of Programming" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../programming/cpp/cpp.html">C++</a><input aria-label="Toggle navigation of C++" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="simple">
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../programming/python/python.html">Python</a><input aria-label="Toggle navigation of Python" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../programming/python/theory/theory.html">Theory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../programming/python/codesnippets/codesnippets.html">Codesnippets</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../programming/python/guides/guides.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../../programming/python/guides/web/web.html">Web</a><input aria-label="Toggle navigation of Web" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../../programming/python/guides/web/basic-fastapi-website.html">How to setup basic FastAPI website</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../projects/projects.html">Projects</a><input aria-label="Toggle navigation of Projects" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/enterprise_infrastructure.html">Enterprise infrastructure</a><input aria-label="Toggle navigation of Enterprise infrastructure" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/index/index.html">Introduction</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/core/core.html">Overview — Enterprise Architecture Concept</a><input aria-label="Toggle navigation of Overview — Enterprise Architecture Concept" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/core/implementation.html">Deployment and Go implementation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/core/governance.html">Governance, risk and operational qualification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/core/testing.html">Testing and operational qualification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/core/cell-model.html">Cell model and service contracts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/core/architecture-views.html">Architecture views and trust boundaries</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/central_platform/central_platform.html">Central Platform</a><input aria-label="Toggle navigation of Central Platform" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/central_platform/iam_platform/iam_platform.html">IAM Platform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/central_platform/provider_capabilities.html">Provider-cell capabilities</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/enterprise_infrastructure/area_platform/area_platform.html">Area Platform</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../projects/workout_app/workout_app.html">Workout App</a><input aria-label="Toggle navigation of Workout App" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/index/index.html">Project overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/architecture/architecture.html">Application architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/engineering/engineering.html">Engineering approach</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/product/product.html">Product workflows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/engineering/training-intelligence.html">Training intelligence boundaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/engineering/quality-and-limitations.html">Quality, limitations and release caveats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/engineering/lessons-and-direction.html">Engineering lessons and future direction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../projects/workout_app/verification/verification.html">Verification and release status</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/prevLanky/prevLanky.github.io/blob/main/docs/source/cybersecurity/security-engineering/systems/iam_system/iam_architecture.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/prevLanky/prevLanky.github.io/edit/main/docs/source/cybersecurity/security-engineering/systems/iam_system/iam_architecture.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="iam-architecture">
+<h1>IAM Architecture<a class="headerlink" href="#iam-architecture" title="Link to this heading">¶</a></h1>
+<section id="what-is-iam-architecture">
+<h2>What is IAM Architecture?<a class="headerlink" href="#what-is-iam-architecture" title="Link to this heading">¶</a></h2>
+<p>IAM (Identity and Access Management) is the architecture used to manage identities, authentication, authorization, access lifecycle, and accountability across an organization’s systems.</p>
+<p>A mature IAM architecture separates several different responsibilities:</p>
+<ul class="simple">
+<li><p>Identity management</p></li>
+<li><p>Authentication</p></li>
+<li><p>Authorization</p></li>
+<li><p>Identity governance</p></li>
+<li><p>Privileged access management</p></li>
+<li><p>Directory services</p></li>
+<li><p>Federation and SSO</p></li>
+<li><p>Network authentication</p></li>
+<li><p>Auditing and accountability</p></li>
+</ul>
+<p>One of the most important principles in IAM is to centralize identity and identity lifecycle management while allowing individual systems to enforce their own authorization policies.</p>
+<p>The central identity infrastructure maintains the user’s identity and relevant attributes, while individual systems decide what that user is allowed to do within their own environment. This keeps the IAM architecture manageable and avoids forcing one central system to understand every permission and business rule across the organization.</p>
+<p>A useful way to think about this is that identity should be centralized, but authorization does not necessarily need to be.</p>
+<p>Authentication and authorization should also remain separate concepts. Authentication establishes the identity of a user, while authorization determines what that identity is permitted to access or perform.</p>
+</section>
+<section id="security-benefits">
+<h2>Security Benefits<a class="headerlink" href="#security-benefits" title="Link to this heading">¶</a></h2>
+<p>A well-designed IAM architecture can provide several important security benefits:</p>
+<ul class="simple">
+<li><p>Reduced attack surface: Centralized identity management reduces the need for independent accounts and credentials across many systems.</p></li>
+<li><p>Least privilege: Access can be controlled based on what a user actually needs to perform their role.</p></li>
+<li><p>Stronger authentication: Authentication policies such as MFA can be applied consistently.</p></li>
+<li><p>Reliable deprovisioning: Access can be removed when an identity is disabled or no longer requires access.</p></li>
+<li><p>Reduced credential exposure: SSO and federation can reduce the number of credentials users need to manage.</p></li>
+<li><p>Better visibility: Authentication, authorization, and access changes can be logged and monitored centrally.</p></li>
+<li><p>Privileged access protection: Administrative access can be separated, restricted, monitored, and made temporary where appropriate.</p></li>
+<li><p>Improved accountability: Access and administrative actions can be associated with specific identities.</p></li>
+<li><p>Better access governance: Access reviews and separation of duties can help prevent excessive or inappropriate access.</p></li>
+</ul>
+<p>The security benefit comes primarily from having consistent control over the identity lifecycle and access, rather than simply having a centralized identity database.</p>
+</section>
+<section id="security-implications">
+<h2>Security Implications<a class="headerlink" href="#security-implications" title="Link to this heading">¶</a></h2>
+<p>IAM is also a critical security boundary and therefore needs to be protected accordingly.</p>
+<p>Because many systems may depend on the central identity infrastructure, compromising it can have a significant impact. An attacker who gains control of privileged IAM accounts may be able to access multiple applications and resources.</p>
+<p>This makes IAM infrastructure itself a high-value target.</p>
+<p>Important security considerations include:</p>
+<ul class="simple">
+<li><p>Protect privileged IAM administration with strong authentication and least privilege.</p></li>
+<li><p>Separate administrative identities from normal user identities where appropriate.</p></li>
+<li><p>Monitor authentication and privileged activity.</p></li>
+<li><p>Protect service and machine identities.</p></li>
+<li><p>Carefully control federation and trust relationships.</p></li>
+<li><p>Minimize the identity information shared with applications.</p></li>
+<li><p>Regularly review access and privileges.</p></li>
+<li><p>Ensure deprovisioning works reliably.</p></li>
+<li><p>Monitor provisioning and synchronization failures.</p></li>
+<li><p>Protect emergency and break-glass access.</p></li>
+<li><p>Design IAM for high availability and recovery.</p></li>
+<li><p>Regularly test identity revocation and privilege removal.</p></li>
+</ul>
+<p>Centralization also creates an availability consideration. If many systems depend on the same authentication infrastructure, an IAM outage can affect access across the organization. High availability, redundancy, recovery procedures, and appropriate emergency access therefore become important parts of the architecture.</p>
+<p>The central IAM system should also not automatically be treated as the authority for every authorization decision. Applications and resource owners still need to enforce their own security policies where appropriate.</p>
+<p>A good IAM architecture therefore tries to balance centralized control, local enforcement, security, availability, and operational simplicity.</p>
+</section>
+<section id="why-use-it">
+<h2>Why use it?<a class="headerlink" href="#why-use-it" title="Link to this heading">¶</a></h2>
+<p>Without a centralized IAM architecture, organizations can end up managing identities separately across applications, databases, infrastructure, networks, and other systems.</p>
+<p>As the organization grows, this becomes increasingly difficult to manage securely. Different systems can end up with different accounts, different access rules, and different processes for removing access.</p>
+<p>The identity lifecycle is particularly important. When someone joins the organization, they need the appropriate access. When their responsibilities change, their access needs to change as well. When they leave, their access needs to be removed.</p>
+<p>Without proper lifecycle management, accounts can remain active after they are no longer required. These are commonly referred to as orphaned accounts and can become an unnecessary attack path.</p>
+<p>A centralized IAM architecture provides a consistent way to manage this lifecycle while also making it easier to enforce security controls such as strong authentication, MFA, least privilege, access reviews, separation of duties, and privileged access management.</p>
+<p>The goal is not to centralize every security decision. Instead, the goal is to centralize the parts of identity management where central control provides the most value.</p>
+</section>
+<section id="when-to-use-it">
+<h2>When to use it?<a class="headerlink" href="#when-to-use-it" title="Link to this heading">¶</a></h2>
+<p>IAM architecture should be used whenever an organization has multiple users, systems, applications, networks, or resources that require controlled access.</p>
+<p>It becomes increasingly important as the organization grows and the number of identities and systems increases.</p>
+<p>IAM is particularly important when an organization has:</p>
+<ul class="simple">
+<li><p>Large numbers of users</p></li>
+<li><p>Multiple applications</p></li>
+<li><p>Multiple environments</p></li>
+<li><p>Cloud and on-premises systems</p></li>
+<li><p>External users</p></li>
+<li><p>Contractors</p></li>
+<li><p>Privileged administrators</p></li>
+<li><p>Sensitive information</p></li>
+<li><p>Regulatory requirements</p></li>
+<li><p>Complex authorization requirements</p></li>
+<li><p>Multiple organizations or security domains</p></li>
+</ul>
+<p>It is especially important for systems containing:</p>
+<ul class="simple">
+<li><p>Financial information</p></li>
+<li><p>Customer information</p></li>
+<li><p>Intellectual property</p></li>
+<li><p>Administrative interfaces</p></li>
+<li><p>Production infrastructure</p></li>
+<li><p>Security infrastructure</p></li>
+<li><p>Sensitive business systems</p></li>
+</ul>
+<p>IAM should be designed around principles such as least privilege, separation of duties, strong authentication, centralized lifecycle management, and continuous monitoring.</p>
+</section>
+<section id="provisioning-vs-just-in-time">
+<h2>Provisioning vs Just-In-Time<a class="headerlink" href="#provisioning-vs-just-in-time" title="Link to this heading">¶</a></h2>
+<p>There are two common approaches to providing identities and access to systems: provisioning and Just-In-Time (JIT) provisioning.</p>
+<section id="provisioning-synchronization">
+<span id="provisioning--synchronization"></span><h3>Provisioning / Synchronization<a class="headerlink" href="#provisioning-synchronization" title="Link to this heading">¶</a></h3>
+<p>With provisioning, the IAM or IGA system creates, updates, or removes an account or access assignment in a target system.</p>
+<p>This is useful when the target system requires a local account to exist before access can be provided, or when the organization needs explicit control over the complete account lifecycle.</p>
+<p>Provisioning provides strong lifecycle control because changes can be automatically propagated to connected systems.</p>
+<p>The main drawback is the additional synchronization dependency. Every connected system introduces another integration that can fail, become outdated, or require maintenance.</p>
+<p>For security-critical access, provisioning and deprovisioning should therefore be monitored and regularly tested.</p>
+</section>
+<section id="just-in-time-provisioning">
+<h3>Just-In-Time Provisioning<a class="headerlink" href="#just-in-time-provisioning" title="Link to this heading">¶</a></h3>
+<p>With Just-In-Time provisioning, a local account can be created when a user successfully authenticates to a target system.
+This can reduce the number of accounts that need to exist before they are actually required and can simplify access to systems that support federation.
+However, JIT provisioning should not be considered a replacement for identity lifecycle management.
+There must still be a reliable mechanism for ensuring that an identity that is no longer valid cannot continue accessing the system.</p>
+<p>It is also important to distinguish between JIT provisioning and JIT privileged access.
+– JIT provisioning concerns when an account is created.
+– JIT privileged access concerns when elevated privileges are granted and how long those privileges remain active.
+These are separate security mechanisms that solve different problems.</p>
+</section>
+</section>
+<section id="central-identity-vs-local-authorization">
+<h2>Central Identity vs Local Authorization<a class="headerlink" href="#central-identity-vs-local-authorization" title="Link to this heading">¶</a></h2>
+<p>A key architectural decision is determining which responsibilities belong in the central IAM infrastructure and which should remain within individual systems.
+The central IAM infrastructure should generally be responsible for:</p>
+<ul class="simple">
+<li><p>Identity</p></li>
+<li><p>Identity lifecycle</p></li>
+<li><p>Authentication</p></li>
+<li><p>Relevant identity attributes</p></li>
+<li><p>Organizational relationships</p></li>
+<li><p>Central access governance</p></li>
+</ul>
+<p>Individual systems should generally remain responsible for:</p>
+<ul class="simple">
+<li><p>Resource-specific authorization</p></li>
+<li><p>Application roles</p></li>
+<li><p>Business rules</p></li>
+<li><p>Resource permissions</p></li>
+<li><p>Context-specific authorization decisions</p></li>
+</ul>
+<p>This creates a useful separation between identity authority and resource authorization.</p>
+<p>The central IAM system does not need to understand every permission and business rule within every application. Instead, it provides the identity and relevant context to the target system, while the target system evaluates whether the requested operation should be allowed.</p>
+<p>This is particularly important because individual applications understand their own resources and business logic better than a central IAM system ever could.</p>
+<p>A good general principle is to centralize identity and governance, while keeping resource-specific authorization close to the resource being protected.
+This also reduces unnecessary coupling between applications and the central IAM infrastructure.</p>
+</section>
+<section id="drawbacks">
+<h2>Drawbacks<a class="headerlink" href="#drawbacks" title="Link to this heading">¶</a></h2>
+<p>Centralizing IAM provides significant security and operational benefits, but it also introduces several risks.</p>
+<ul class="simple">
+<li><p>Central IAM becomes a high-value target</p></li>
+<li><p>The central identity infrastructure becomes a critical security boundary.</p></li>
+<li><p>If it is compromised, an attacker may potentially gain access to multiple applications and systems.</p></li>
+</ul>
+<p>IAM infrastructure should therefore receive strong security controls, including:</p>
+<ul class="simple">
+<li><p>Strong administrative authentication</p></li>
+<li><p>Least privilege</p></li>
+<li><p>Privileged access management</p></li>
+<li><p>Network protection</p></li>
+<li><p>Continuous monitoring</p></li>
+<li><p>Security logging</p></li>
+<li><p>Configuration protection</p></li>
+<li><p>Regular security assessments</p></li>
+</ul>
+<p>The administrative layer protecting IAM should itself be treated as highly sensitive.</p>
+</section>
+<section id="availability-dependency">
+<h2>Availability dependency<a class="headerlink" href="#availability-dependency" title="Link to this heading">¶</a></h2>
+<p>Applications that depend on centralized authentication can be affected if the IAM infrastructure becomes unavailable.
+This makes the availability and resilience of IAM particularly important.</p>
+<p>The architecture should consider:</p>
+<ul class="simple">
+<li><p>High availability</p></li>
+<li><p>Redundancy</p></li>
+<li><p>Disaster recovery</p></li>
+<li><p>Backup and recovery</p></li>
+<li><p>Monitoring</p></li>
+<li><p>Dependency management</p></li>
+<li><p>Emergency access procedures</p></li>
+</ul>
+<p>The organization should also understand which systems depend on centralized authentication and what the consequences would be if that authentication service became unavailable.</p>
+</section>
+<section id="excessive-centralization">
+<h2>Excessive centralization<a class="headerlink" href="#excessive-centralization" title="Link to this heading">¶</a></h2>
+<p>Centralizing too much can also become a problem.
+Trying to manage every authorization decision centrally can create a highly complex system with strong dependencies between the IAM infrastructure and individual applications. It is generally better to centralize identity, authentication, and governance while allowing applications and resource owners to manage their own resource-specific authorization policies. This creates a more modular architecture and reduces the impact of changes within individual applications.</p>
+</section>
+<section id="synchronization-failures">
+<h2>Synchronization failures<a class="headerlink" href="#synchronization-failures" title="Link to this heading">¶</a></h2>
+<p>Provisioning and synchronization introduce additional failure modes.
+If an identity or access change is not successfully propagated to a target system, that system may contain outdated access information.
+This is particularly concerning during deprovisioning because an account may remain active after access should have been revoked.
+Provisioning and deprovisioning should therefore be monitored, logged, and regularly tested.</p>
+</section>
+<section id="how-to-configure-it-according-to-security-best-practices">
+<h2>How to configure it according to security best practices?<a class="headerlink" href="#how-to-configure-it-according-to-security-best-practices" title="Link to this heading">¶</a></h2>
+<p>The exact implementation depends on the organization’s environment, but the architecture should generally follow these principles:</p>
+<ul class="simple">
+<li><p>Establish a clearly defined authoritative source for identities.</p></li>
+<li><p>Give every identity a unique and stable identifier.</p></li>
+<li><p>Separate authentication from authorization.</p></li>
+<li><p>Use strong authentication, especially for privileged access.</p></li>
+<li><p>Apply MFA where the risk justifies it.</p></li>
+<li><p>Use SSO and federation where appropriate.</p></li>
+<li><p>Minimize the identity attributes shared with applications.</p></li>
+<li><p>Follow the principle of least privilege.</p></li>
+<li><p>Use role-based or attribute-based authorization where appropriate.</p></li>
+<li><p>Keep application-specific authorization policies within the application or resource domain.</p></li>
+<li><p>Use automated provisioning and deprovisioning where possible.</p></li>
+<li><p>Make deprovisioning reliable and observable.</p></li>
+<li><p>Prefer temporary privileged access over permanent administrative privileges.</p></li>
+<li><p>Implement regular access reviews for sensitive access.</p></li>
+<li><p>Implement separation of duties for critical operations.</p></li>
+<li><p>Protect emergency and break-glass access separately.</p></li>
+<li><p>Log authentication, authorization, provisioning, deprovisioning, and privilege changes.</p></li>
+<li><p>Monitor IAM infrastructure as a critical security boundary.</p></li>
+<li><p>Protect service identities using least-privilege principles.</p></li>
+<li><p>Avoid unnecessary synchronization of identity data.</p></li>
+<li><p>Encrypt sensitive identity information in transit and at rest.</p></li>
+<li><p>Design the IAM infrastructure for high availability and recovery.</p></li>
+<li><p>Regularly test account revocation and privilege-removal processes.</p></li>
+<li><p>Regularly review integrations and remove unused or obsolete connections.</p></li>
+<li><p>Strongly protect administrative access to the IAM infrastructure.</p></li>
+<li><p>Monitor changes to IAM configuration and authorization policies.</p></li>
+<li><p>Ensure that access decisions can be traced back to an identity, policy, and authorization event.</p></li>
+</ul>
+<p>The overall goal should be to minimize unnecessary trust. Applications should receive only the identity information they actually need, and authorization decisions should be based on the minimum information and privileges necessary to perform the requested operation.</p>
+</section>
+<section id="how-to-design-the-component">
+<h2>How to design the component?<a class="headerlink" href="#how-to-design-the-component" title="Link to this heading">¶</a></h2>
+<p>The IAM architecture should be separated into logical security domains.</p>
+<figure class="align-center" id="id17">
+<div class="graphviz"><object data="../../../../_images/graphviz-61e93a637da8f9fc486e056d07a2ecf2c48b37a1.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph architecture {
+
+    rankdir=TB
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    edge [
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    identity [
+        label=&quot;Central Identity\nIdentity + Attributes&quot;,
+        fillcolor=&quot;#D5F5E3&quot;
+    ]
+
+    authentication [
+        label=&quot;Authentication\nMFA / SSO / Federation&quot;,
+        fillcolor=&quot;#D7BDE2&quot;
+    ]
+
+    iga [
+        label=&quot;IGA\nIdentity Governance\n&amp; Lifecycle&quot;,
+        fillcolor=&quot;#F9E79F&quot;
+    ]
+
+    provisioning [
+        label=&quot;Provisioning\nCreate / Update / Revoke&quot;,
+        fillcolor=&quot;#F9E79F&quot;
+    ]
+
+    application [
+        label=&quot;Application / Resource&quot;,
+        fillcolor=&quot;#D7BDE2&quot;
+    ]
+
+    authorization [
+        label=&quot;Local Authorization\nRBAC / ABAC / Policy&quot;,
+        fillcolor=&quot;#F9E79F&quot;
+    ]
+
+    identity -&gt; authentication [
+        label=&quot;Identity&quot;
+    ]
+
+    identity -&gt; iga [
+        label=&quot;Lifecycle&quot;
+    ]
+
+    iga -&gt; provisioning [
+        label=&quot;Access lifecycle&quot;
+    ]
+
+    provisioning -&gt; application [
+        label=&quot;Provision / revoke&quot;
+    ]
+
+    authentication -&gt; application [
+        label=&quot;Authentication result&quot;
+    ]
+
+    application -&gt; authorization [
+        label=&quot;Evaluate access&quot;
+    ]
+
+    authorization -&gt; application [
+        label=&quot;Allow / deny&quot;
+    ]
+
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">High-Level IAM Architecture</span><a class="headerlink" href="#id17" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="centralized-authorization-architecture">
+<h1>Centralized Authorization Architecture<a class="headerlink" href="#centralized-authorization-architecture" title="Link to this heading">¶</a></h1>
+<p>In a centralized authorization architecture, authorization decisions are handled by a central policy decision component rather than being implemented independently inside every application.</p>
+<p>The applications still enforce the final decision, but they rely on the central authorization service to determine whether access should be allowed.</p>
+<p>This can be useful when an organization wants consistent authorization policies across many applications and resources.</p>
+<section id="id1">
+<span id="why-use-it-1"></span><h2>Why use it?<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>As an organization grows, having authorization logic implemented independently across many applications can lead to inconsistent policies and duplicated logic.
+Centralized authorization provides a common place to manage and evaluate authorization policies.
+This can make it easier to apply consistent security requirements across multiple applications and resources while reducing duplicated authorization logic.</p>
+</section>
+<section id="id2">
+<span id="security-benefits-1"></span><h2>Security Benefits<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>A well-designed centralized authorization architecture can provide several security benefits:</p>
+<ul class="simple">
+<li><p>Consistent authorization policies</p></li>
+<li><p>Centralized control over access rules</p></li>
+<li><p>Easier auditing of authorization decisions</p></li>
+<li><p>Reduced duplicated authorization logic</p></li>
+<li><p>Easier enforcement of least privilege</p></li>
+<li><p>Better visibility into access decisions</p></li>
+<li><p>Easier policy changes across multiple systems</p></li>
+<li><p>Reduced risk of applications implementing different versions of the same access policy</p></li>
+</ul>
+<p>Centralized authorization can also make authorization policies easier to review and govern because policies are not completely scattered across individual applications.</p>
+</section>
+<section id="id3">
+<span id="security-implications-1"></span><h2>Security Implications<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>Centralized authorization also introduces additional security considerations.
+The authorization infrastructure becomes a high-value security component because multiple applications may depend on it.</p>
+<p>Important considerations include:</p>
+<ul class="simple">
+<li><p>Protect the authorization service itself</p></li>
+<li><p>Apply strong administrative access controls</p></li>
+<li><p>Use least privilege for policy administration</p></li>
+<li><p>Monitor policy changes</p></li>
+<li><p>Log authorization decisions</p></li>
+<li><p>Protect communication between applications and the authorization service</p></li>
+<li><p>Design for high availability</p></li>
+<li><p>Consider what happens if the authorization service becomes unavailable</p></li>
+<li><p>Carefully validate identity attributes and authorization context</p></li>
+<li><p>Prevent applications from bypassing centralized authorization decisions</p></li>
+</ul>
+<p>Authorization policies should also be carefully designed. A central policy engine should not automatically become responsible for every application-specific business rule.</p>
+<figure class="align-center" id="id18">
+<div class="graphviz"><object data="../../../../_images/graphviz-42cd1aaf2dc317376d522ab08c0841a30df39795.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph architecture {
+
+    rankdir=TB
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    edge [
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    identity [
+        label=&quot;Central Identity&quot;,
+        fillcolor=&quot;#D5F5E3&quot;
+    ]
+
+    policy [
+        label=&quot;Central Authorization\nPolicy Engine&quot;,
+        fillcolor=&quot;#F9E79F&quot;
+    ]
+
+    app1 [
+        label=&quot;Application A&quot;,
+        fillcolor=&quot;#D7BDE2&quot;
+    ]
+
+    app2 [
+        label=&quot;Application B&quot;,
+        fillcolor=&quot;#D7BDE2&quot;
+    ]
+
+    resource [
+        label=&quot;Protected Resources&quot;,
+        fillcolor=&quot;#D5F5E3&quot;
+    ]
+
+    identity -&gt; policy [
+        label=&quot;Identity / Attributes&quot;
+    ]
+
+    app1 -&gt; policy [
+        label=&quot;Authorization request&quot;
+    ]
+
+    app2 -&gt; policy [
+        label=&quot;Authorization request&quot;
+    ]
+
+    policy -&gt; app1 [
+        label=&quot;Allow / Deny&quot;
+    ]
+
+    policy -&gt; app2 [
+        label=&quot;Allow / Deny&quot;
+    ]
+
+    app1 -&gt; resource [
+        label=&quot;Access&quot;
+    ]
+
+    app2 -&gt; resource [
+        label=&quot;Access&quot;
+    ]
+
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Centralized Authorization Architecture</span><a class="headerlink" href="#id18" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The main advantage is consistency. Authorization policies can be managed centrally, making it easier to apply common rules across many systems.</p>
+<p>The main drawback is that applications become more dependent on the central authorization infrastructure. Availability, performance, and policy-engine security therefore become important considerations.</p>
+<p>This architecture is most useful when authorization rules need to be consistent across many systems or when the organization wants centralized control over sensitive access policies.</p>
+</section>
+</section>
+<section id="decentralized-federated-iam-architecture">
+<span id="decentralized--federated-iam-architecture"></span><h1>Decentralized / Federated IAM Architecture<a class="headerlink" href="#decentralized-federated-iam-architecture" title="Link to this heading">¶</a></h1>
+<p>In a decentralized or federated architecture, multiple identity domains or organizations maintain their own identity infrastructure while establishing trust between them.</p>
+<p>Instead of forcing every identity into one central system, each security domain remains responsible for its own users.</p>
+<p>Federation allows users to authenticate in their own domain while accessing resources in another trusted domain.</p>
+<section id="id4">
+<span id="why-use-it-2"></span><h2>Why use it?<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>Federation is useful when users need to access resources outside their own organization or security domain.
+It avoids the need to create and maintain separate identities for the same user in every organization or environment they need to access.
+This can simplify access management across organizational boundaries while allowing each organization to maintain control over its own users.
+Federation is particularly useful when organizations need to collaborate without merging their identity infrastructures.</p>
+</section>
+<section id="id5">
+<span id="security-benefits-2"></span><h2>Security Benefits<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>A well-designed federated IAM architecture can provide several security benefits:</p>
+<ul class="simple">
+<li><p>Reduced credential duplication: Users do not need separate credentials for every trusted organization or service.</p></li>
+<li><p>Centralized identity control: Each organization maintains control over its own identities and lifecycle.</p></li>
+<li><p>Reduced password exposure: Applications do not need to directly manage credentials belonging to external users.</p></li>
+<li><p>Improved lifecycle management: Access can depend on the user’s identity remaining valid in their home organization.</p></li>
+<li><p>Strong authentication: The identity provider can enforce authentication requirements before issuing a trusted authentication result.</p></li>
+<li><p>Clear trust boundaries: Organizations can explicitly define which identity domains they trust.</p></li>
+<li><p>Better scalability: New services or organizations can be integrated without creating completely separate identities for every user.</p></li>
+<li><p>Improved user experience: Users can access trusted resources using their existing organizational identity.</p></li>
+</ul>
+</section>
+<section id="id6">
+<span id="security-implications-2"></span><h2>Security Implications<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>Federation introduces a significant trust relationship between otherwise independent security domains.
+If one identity domain is trusted by another, the receiving organization is relying on that identity domain to authenticate identities correctly and provide trustworthy information.</p>
+<p>Important security considerations include:</p>
+<ul class="simple">
+<li><p>Carefully define trust relationships.</p></li>
+<li><p>Only trust required identity providers.</p></li>
+<li><p>Minimize the attributes and permissions accepted from external domains.</p></li>
+<li><p>Validate authentication and authorization information.</p></li>
+<li><p>Protect federation configuration.</p></li>
+<li><p>Strongly protect administrators managing federation.</p></li>
+<li><p>Monitor federation activity.</p></li>
+<li><p>Monitor changes to trust relationships.</p></li>
+<li><p>Regularly review established trust relationships.</p></li>
+<li><p>Ensure compromised or deactivated identities cannot continue accessing trusted resources.</p></li>
+<li><p>Clearly define responsibilities between the participating organizations.</p></li>
+<li><p>Consider the impact of a compromise of a trusted identity domain.</p></li>
+</ul>
+<p>A particularly important point is that federation does not automatically mean authorization is shared.</p>
+<figure class="align-center" id="id19">
+<div class="graphviz"><object data="../../../../_images/graphviz-673edea62bc4e70c643933d541b58f94b932e7d8.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph architecture {
+
+    rankdir=LR
+
+    fontname=&quot;Helvetica&quot;
+
+    node [
+        shape=box
+        style=&quot;rounded,filled&quot;
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    edge [
+        fontname=&quot;Helvetica&quot;
+    ]
+
+    domainA [
+        label=&quot;Identity Domain A\nUsers + Identity&quot;,
+        fillcolor=&quot;#D5F5E3&quot;
+    ]
+
+    domainB [
+        label=&quot;Identity Domain B\nUsers + Identity&quot;,
+        fillcolor=&quot;#D5F5E3&quot;
+    ]
+
+    trust [
+        label=&quot;Federation / Trust&quot;,
+        fillcolor=&quot;#F9E79F&quot;
+    ]
+
+    resourceA [
+        label=&quot;Resources\nDomain A&quot;,
+        fillcolor=&quot;#D7BDE2&quot;
+    ]
+
+    resourceB [
+        label=&quot;Resources\nDomain B&quot;,
+        fillcolor=&quot;#D7BDE2&quot;
+    ]
+
+    domainA -&gt; trust [
+        label=&quot;Trusted identity&quot;
+    ]
+
+    domainB -&gt; trust [
+        label=&quot;Trusted identity&quot;
+    ]
+
+    trust -&gt; resourceA [
+        label=&quot;Access&quot;
+    ]
+
+    trust -&gt; resourceB [
+        label=&quot;Access&quot;
+    ]
+
+}</p></object></div>
+<figcaption>
+<p><span class="caption-text">Decentralized / Federated IAM Architecture</span><a class="headerlink" href="#id19" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<p>The advantage is that each organization or security domain can maintain control over its own identities without having to merge identity databases.</p>
+<p>This is particularly useful in environments involving:</p>
+<ul class="simple">
+<li><p>Multiple organizations</p></li>
+<li><p>Business partners</p></li>
+<li><p>Mergers and acquisitions</p></li>
+<li><p>External users</p></li>
+<li><p>Multi-tenant environments</p></li>
+<li><p>Large organizations with independent security domains</p></li>
+</ul>
+<p>The main challenge is trust management.</p>
+<p>Once two identity domains establish a federation relationship, each side needs to carefully define what identities, attributes, and authentication claims it is willing to trust.</p>
+</section>
+</section>
+<section id="comparison-of-iam-architectures">
+<h1>Comparison of IAM Architectures<a class="headerlink" href="#comparison-of-iam-architectures" title="Link to this heading">¶</a></h1>
+<section id="centralized-identity-local-authorization">
+<span id="1-centralized-identity--local-authorization"></span><h2>1. Centralized Identity + Local Authorization<a class="headerlink" href="#centralized-identity-local-authorization" title="Link to this heading">¶</a></h2>
+<section id="pros">
+<h3>Pros<a class="headerlink" href="#pros" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Simple separation of responsibilities</p></li>
+<li><p>Flexible</p></li>
+<li><p>Applications control their own access rules</p></li>
+</ul>
+</section>
+<section id="cons">
+<h3>Cons<a class="headerlink" href="#cons" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Authorization can become inconsistent</p></li>
+<li><p>Each application must implement authorization correctly</p></li>
+</ul>
+</section>
+<section id="when-to-use">
+<h3>When to use<a class="headerlink" href="#when-to-use" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Most organizations</p></li>
+<li><p>Many applications with different access requirements</p></li>
+</ul>
+</section>
+<section id="when-not-to-use">
+<h3>When not to use<a class="headerlink" href="#when-not-to-use" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>When the same authorization policies must be enforced everywhere</p></li>
+</ul>
+</section>
+</section>
+<section id="best-for">
+<h2>Best for<a class="headerlink" href="#best-for" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Most organizations</p></li>
+</ul>
+</section>
+<section id="centralized-identity-centralized-authorization">
+<span id="2-centralized-identity--centralized-authorization"></span><h2>2. Centralized Identity + Centralized Authorization<a class="headerlink" href="#centralized-identity-centralized-authorization" title="Link to this heading">¶</a></h2>
+<section id="id7">
+<span id="pros-1"></span><h3>Pros<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Consistent policies</p></li>
+<li><p>Centralized control</p></li>
+<li><p>Easier to manage common access rules</p></li>
+</ul>
+</section>
+<section id="id8">
+<span id="cons-1"></span><h3>Cons<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Central dependency</p></li>
+<li><p>More complex</p></li>
+<li><p>Central authorization becomes a high-value target</p></li>
+</ul>
+</section>
+<section id="id9">
+<span id="when-to-use-1"></span><h3>When to use<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>When consistent authorization is important</p></li>
+<li><p>Highly sensitive resources</p></li>
+</ul>
+</section>
+<section id="id10">
+<span id="when-not-to-use-1"></span><h3>When not to use<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<p>When applications have very different authorization requirements</p>
+</section>
+<section id="id11">
+<span id="best-for-1"></span><h3>Best for<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Consistent policies</p></li>
+</ul>
+</section>
+</section>
+<section id="federated-decentralized-iam">
+<span id="3-federated--decentralized-iam"></span><h2>3. Federated / Decentralized IAM<a class="headerlink" href="#federated-decentralized-iam" title="Link to this heading">¶</a></h2>
+<section id="id12">
+<span id="pros-2"></span><h3>Pros<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Works across organizations</p></li>
+<li><p>Each organization keeps control of its identities</p></li>
+<li><p>Good for external users and partners</p></li>
+</ul>
+</section>
+<section id="id13">
+<span id="cons-2"></span><h3>Cons<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>More complex</p></li>
+<li><p>Requires careful trust management</p></li>
+</ul>
+</section>
+<section id="id14">
+<span id="when-to-use-2"></span><h3>When to use<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Multiple organizations</p></li>
+<li><p>Partners</p></li>
+<li><p>Multiple independent identity domains</p></li>
+</ul>
+</section>
+<section id="id15">
+<span id="when-not-to-use-2"></span><h3>When not to use<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Small environments with one identity domain</p></li>
+</ul>
+</section>
+<section id="id16">
+<span id="best-for-2"></span><h3>Best for<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Multiple organizations</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../workout_app/workout_app.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Workout Mobile Application</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="iam_system.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">IAM System</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, prevLanky
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">IAM Architecture</a><ul>
+<li><a class="reference internal" href="#what-is-iam-architecture">What is IAM Architecture?</a></li>
+<li><a class="reference internal" href="#security-benefits">Security Benefits</a></li>
+<li><a class="reference internal" href="#security-implications">Security Implications</a></li>
+<li><a class="reference internal" href="#why-use-it">Why use it?</a></li>
+<li><a class="reference internal" href="#when-to-use-it">When to use it?</a></li>
+<li><a class="reference internal" href="#provisioning-vs-just-in-time">Provisioning vs Just-In-Time</a><ul>
+<li><a class="reference internal" href="#provisioning-synchronization">Provisioning / Synchronization</a></li>
+<li><a class="reference internal" href="#just-in-time-provisioning">Just-In-Time Provisioning</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#central-identity-vs-local-authorization">Central Identity vs Local Authorization</a></li>
+<li><a class="reference internal" href="#drawbacks">Drawbacks</a></li>
+<li><a class="reference internal" href="#availability-dependency">Availability dependency</a></li>
+<li><a class="reference internal" href="#excessive-centralization">Excessive centralization</a></li>
+<li><a class="reference internal" href="#synchronization-failures">Synchronization failures</a></li>
+<li><a class="reference internal" href="#how-to-configure-it-according-to-security-best-practices">How to configure it according to security best practices?</a></li>
+<li><a class="reference internal" href="#how-to-design-the-component">How to design the component?</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#centralized-authorization-architecture">Centralized Authorization Architecture</a><ul>
+<li><a class="reference internal" href="#id1">Why use it?</a></li>
+<li><a class="reference internal" href="#id2">Security Benefits</a></li>
+<li><a class="reference internal" href="#id3">Security Implications</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#decentralized-federated-iam-architecture">Decentralized / Federated IAM Architecture</a><ul>
+<li><a class="reference internal" href="#id4">Why use it?</a></li>
+<li><a class="reference internal" href="#id5">Security Benefits</a></li>
+<li><a class="reference internal" href="#id6">Security Implications</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#comparison-of-iam-architectures">Comparison of IAM Architectures</a><ul>
+<li><a class="reference internal" href="#centralized-identity-local-authorization">1. Centralized Identity + Local Authorization</a><ul>
+<li><a class="reference internal" href="#pros">Pros</a></li>
+<li><a class="reference internal" href="#cons">Cons</a></li>
+<li><a class="reference internal" href="#when-to-use">When to use</a></li>
+<li><a class="reference internal" href="#when-not-to-use">When not to use</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#best-for">Best for</a></li>
+<li><a class="reference internal" href="#centralized-identity-centralized-authorization">2. Centralized Identity + Centralized Authorization</a><ul>
+<li><a class="reference internal" href="#id7">Pros</a></li>
+<li><a class="reference internal" href="#id8">Cons</a></li>
+<li><a class="reference internal" href="#id9">When to use</a></li>
+<li><a class="reference internal" href="#id10">When not to use</a></li>
+<li><a class="reference internal" href="#id11">Best for</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#federated-decentralized-iam">3. Federated / Decentralized IAM</a><ul>
+<li><a class="reference internal" href="#id12">Pros</a></li>
+<li><a class="reference internal" href="#id13">Cons</a></li>
+<li><a class="reference internal" href="#id14">When to use</a></li>
+<li><a class="reference internal" href="#id15">When not to use</a></li>
+<li><a class="reference internal" href="#id16">Best for</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../../_static/documentation_options.js?v=8a448e45"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../_static/theme-default.js?v=826ae36a"></script>
+    </body>
+</html>
