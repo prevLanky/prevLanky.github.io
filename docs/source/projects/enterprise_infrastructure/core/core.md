@@ -268,6 +268,120 @@ A small organization may have only a few Central Platform capabilities and a sma
 
 The architecture therefore aims to provide **evolution rather than replacement**.
 
+```{graphviz}
+:caption: Logical Platform Cell enterprise structure
+:align: center
+
+digraph platform_cell {
+    rankdir=TB
+    fontname="Helvetica"
+
+    node [shape=box style="rounded,filled" fontname="Helvetica"]
+    edge [fontname="Helvetica"]
+
+    enterprise [label="Enterprise\nObjectives, ownership and risk appetite", fillcolor="#E8F4FD"]
+    governance [label="Governance / GRC\nPolicy, risk, exceptions and evidence", fillcolor="#FCE4EC"]
+    central [label="Central Platform\nShared infrastructure and provider cells", fillcolor="#CCE5FF"]
+    area_a [label="Area A Platform\nDurable Area-scoped cell", fillcolor="#D9F2D9"]
+    area_b [label="Area B Platform\nDurable Area-scoped cell", fillcolor="#D9F2D9"]
+    products_a [label="Area A Product Cells\nDEV, TEST, PROD, Lab", fillcolor="#F2F2F2"]
+    products_b [label="Area B Product Cells\nDEV, TEST, PROD, Lab", fillcolor="#F2F2F2"]
+    supply [label="Enterprise Software Supply Chain\nAcquire, verify, approve and promote", fillcolor="#FAD7A0"]
+
+    enterprise -> governance
+    governance -> central
+    governance -> supply
+    central -> area_a
+    central -> area_b
+    supply -> central
+    supply -> area_a
+    supply -> area_b
+    area_a -> products_a
+    area_b -> products_b
+}
+```
+
+This diagram represents logical ownership and consumption. It is not a physical network
+topology or a claim of independent host, rack or data-center isolation.
+
+## Responsibility Layers
+
+The technical platform can be divided into four responsibility layers:
+
+| Layer | Responsibility |
+|---|---|
+| L0 — Infrastructure foundation | Linux, compute, network connectivity, storage, container execution and secure bootstrap |
+| L1 — Management | Configuration validation, lifecycle planning, deployment, upgrades and verification |
+| L2 — Enterprise provider cells | Reusable infrastructure and security capabilities |
+| L3 — Consumer cells | Area platforms, product environments, IDPs and workloads |
+
+These layers are logical rather than separate mandatory hardware or startup stages.
+Management services may be unavailable while a deployed workload continues to operate.
+
+## Permanent Requirements
+
+The architecture is intended to preserve the following properties:
+
+* **Lightweight by design:** a single-host deployment must remain practical.
+* **Reproducible:** desired state is version-controlled and rebuildable.
+* **Declarative:** current state is reconciled toward approved configuration.
+* **Provider independent:** capabilities are defined by purpose and contract, not one vendor.
+* **Central management with distributed enforcement:** policies are consistent while traffic
+  and workloads are protected at their actual enforcement boundaries.
+* **Cell independence:** each cell has an owner, dependencies, interfaces, data and lifecycle.
+* **Centralized operation and decentralized consumption:** Areas receive scopes and
+  permissions rather than independently recreating every shared capability.
+* **Security by design:** least privilege, explicit trust, auditability and safe failure.
+* **Recoverable:** backup, restore, emergency access and bootstrap must be designed together.
+* **Evidence-based governance:** policies connect to implemented controls and observed evidence.
+
+## Three Provisioning Responsibilities
+
+The project distinguishes three provisioning roles:
+
+1. **Platform Provisioner:** builds and maintains the enterprise platform itself.
+2. **Infrastructure Provisioner:** enrolls hosts and resources and manages inventory,
+   IP addressing, DNS, DHCP and network lifecycle.
+3. **Service Provisioner:** authenticates and authorizes machines or workloads to request
+   scoped services and allocations.
+
+The roles can share code and resource models, but their ownership, authorization and runtime
+purposes remain separate. Secrets retrieval is a direct operation with the Trust capability,
+not a general custom proxy through every provisioning request.
+
+## State Ownership
+
+Infrastructure and service state must have one authoritative owner.
+
+| Mechanism | Responsibility |
+|---|---|
+| Infrastructure as Code | Reconcile persistent API-managed infrastructure |
+| Configuration management | Install and configure host and service state |
+| Go platform software | Coordinate domain-specific policy, APIs and lifecycle operations |
+| Container runtime / orchestration | Run and manage workloads |
+| GitOps / declarative delivery | Reconcile approved application configuration |
+| Operational providers | Own leases, sessions, credentials and live provider state |
+
+Infrastructure as Code should not compete with DHCP for leases or with an identity provider
+for sessions. Dynamic providers own runtime state and reconcile only their assigned resources
+and configuration fields.
+
+## Cell Lifecycle
+
+Every deployed cell should have a stable identity, owner, purpose, dependencies, interface,
+resource budget, data ownership, upgrade behavior, health criteria and retirement procedure.
+
+The model distinguishes:
+
+* **Central platform cells** for durable enterprise capabilities.
+* **Area platform cells** for long-lived Area-scoped compositions.
+* **Product cells** for demand-driven product environments.
+* **Temporary cells** for bounded experiments or preview environments.
+
+Retirement must stop new allocations, revoke scoped credentials, assess consumers and retained
+data, remove access bindings, apply retention policy and verify that shared resources owned by
+other cells remain intact.
+
 ## Core Philosophy
 
 The Platform Cell architecture can ultimately be summarized by the following principles:
@@ -287,3 +401,14 @@ The Platform Cell architecture can ultimately be summarized by the following pri
 > **Scale by adding Areas, capacity, and capabilities rather than redesigning the architecture.**
 
 The overall objective is to create an enterprise where the Central Platform absorbs the complexity of common infrastructure, security, and platform operations, while Areas retain the autonomy necessary to develop, experiment with, deploy, and operate their products effectively.
+
+```{toctree}
+:maxdepth: 10
+:caption: Core implementation topics
+
+implementation
+governance
+testing
+cell-model
+architecture-views
+```

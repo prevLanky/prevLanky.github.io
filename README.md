@@ -30,3 +30,9 @@ touch .nojekyll
 Go to Repo → Settings → Pages
 Branch: gh-pages
 Folder: / (root)
+
+
+# DONT TOUCH:
+This is my public displayed webpage. read docs/index.md for some background information.
+
+Please incorporate this pasted report into this project. use a similar strucutre as i already have. use the existing docs/source/projects/ for this work.

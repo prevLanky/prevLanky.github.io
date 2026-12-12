@@ -1,5 +1,13 @@
 # Workout Application
 
+> **Current project status:** the public project direction is now a local-first mobile application
+> using React Native, Expo, TypeScript and SQLite. The project remains active development and
+> the first public release is not yet qualified.
+>
+> The backend-oriented sections below reflect earlier architectural exploration and should not
+> be read as confirmation of the current offline-first implementation. See the current
+> [Workout App project documentation](../../../../projects/workout_app/workout_app.md).
+
 ## Overview
 
 This project is a mobile workout application designed to help users plan, perform and track their training over time.
